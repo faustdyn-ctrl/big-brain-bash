@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Brain Bash · 게임 모음</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #111e28; color: #fff6df; font: 1rem/1.65 "Malgun Gothic", sans-serif; word-break: keep-all }
+main { max-width: 1100px; margin: auto; padding: clamp(18px, 4vw, 52px) }
+h1 { margin: 0 0 20px; font: 900 clamp(38px, 7vw, 82px)/1 "Arial Black", system-ui, sans-serif; letter-spacing: -.055em }
+h2 { margin: .3em 0; line-height: 1.25; font-size: clamp(23px, 3vw, 34px) }
+p { margin: 0 0 1em }
+.feature { display: grid; grid-template-columns: 3fr 2fr; align-items: center; background: #faefd4; color: #172531 }
+img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover }
+.copy { padding: clamp(14px, 2.6vw, 32px) }
+.stage { font-weight: bold; font-size: .87rem }
+.games { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px }
+.games article { border-top: 3px solid #89c9bf; background: #1a303a }
+a { display: inline-block; padding: 8px 0; color: #b9ece1; text-underline-offset: 4px; font-weight: bold }
+.feature a { color: #172531 }
+a:focus-visible { outline: 3px solid #e79923; outline-offset: 3px }
+@media (max-width: 720px) { .feature,.games { grid-template-columns: 1fr } .games { gap: 22px } }
+</style>
+<main>
+  <label id="language-picker" hidden><span>언어</span>
+    <select id="language" aria-label="언어">
+      <option value="ko">한국어</option><option value="en">English</option>
+      <option value="pt-BR">Português (Brasil)</option><option value="es">Español</option>
+    </select>
+  </label>
+  <h1 lang="en">Big Brain Bash</h1>
+  <article class="feature">
+    <img src="assets/thumbnail-final.png" alt="마지막 등대지기 대표 이미지">
+    <div class="copy">
+      <span class="stage">공개 · 16세 이상</span>
+      <h2>마지막 등대지기</h2>
+      <p>배의 단서를 기억하고 연료를 나눠 쓰며 등대를 오르세요. 마지막에 불을 밝힐 사람은 한 명입니다.</p>
+      <p>항구에서 <strong>출항 준비</strong>를 누르세요. 같은 서버에서 6명이 준비하면 출항할 수 있습니다. 한 판에 최대 8명이 함께합니다.</p>
+      <a href="https://www.roblox.com/games/128793395866088">Roblox에서 플레이 ↗</a>
+      <div id="harbor-event" hidden>
+        <a href="https://www.roblox.com/events/4176408993815724682"></a>
+        <time datetime="2026-12-12T21:00:00Z"></time>
+      </div>
+    </div>
+  </article>
+  <div class="games">
+    <article>
+      <img src="assets/thumbnail.png" alt="작은 공항의 두 비행기">
+      <div class="copy">
+        <span class="stage">로컬 검수 중</span>
+        <h2>작은 공항</h2>
+        <p>가방을 분류하고 화물이 지나갈 길을 남겨 두세요. 카드 대결을 통과하면, 한 턴에 한 대씩 비행기를 움직이는 결승이 기다립니다.</p>
+        <a href="assets/small-airport-r30c-four-events.mp4">네 종목 플레이 영상 보기</a>
+      </div>
+    </article>
+    <article>
+      <img src="assets/aquarium-tank-delivery.jpg" alt="세 수조 위에 목표량과 도착량이 표시된 수족관 정비실">
+      <div class="copy">
+        <span class="stage">로컬 검수 중</span>
+        <h2>문 닫는 수족관</h2>
+        <p>두 선수가 관을 하나씩 막으면 둘 다 같은 물길을 받습니다. 두 밸브를 돌려 수조를 채우고 위험 격실은 비워 두세요.</p>
+        <a href="assets/aquarium-valves.html">혼자 물길 퍼즐 풀기</a>
+      </div>
+    </article>
+  </div>
+</main>
+<script>
+const picker = document.querySelector('#language-picker');
+const select = document.querySelector('#language');
+const cards = Array.from(document.querySelectorAll('main article'));
+const fields = ['.stage', 'h2', 'p', 'a'];
+const original = cards.map(card => ({
+  words: fields.map(selector => card.querySelector(selector).textContent),
+  alt: card.querySelector('img').alt
+}));
+const instructions = cards[0].querySelectorAll('p')[1];
+const koreanInstructions = instructions.cloneNode(true);
+const translations = {
+  en: {
+    language: 'Language', title: 'Games', ready: 'At the harbor, select 출항 준비 (Ready). A voyage starts with 6 ready players on the same server. Up to 8 can join.',
+    games: [
+      ['Live · Ages 16+', 'The Last Lighthouse', 'Remember the clues from passing ships, ration your fuel and climb the lighthouse. Only one keeper gets to light the beacon.', 'Play on Roblox ↗', 'The Last Lighthouse game artwork'],
+      ['In playtesting', 'Small Airport', 'Sort bags and leave a path for incoming cargo. Win the card duel to reach the final, where you can move only one plane per turn.', 'Watch all four events', 'Two planes on the airport taxiway'],
+      ['In playtesting', 'Aquarium After Hours', 'You and your rival each block a pipe, then face the same waterway. Set two valves to fill the tanks and keep water out of the danger tank.', 'Try the solo puzzle', 'Aquarium control room showing the target and actual water levels']
+    ]},
+  'pt-BR': {
+    language: 'Idioma', title: 'Jogos', ready: 'No porto, selecione 출항 준비 (Pronto). A viagem começa com 6 jogadores prontos no mesmo servidor. Cabem até 8.',
+    games: [
+      ['Disponível · 16 anos ou mais', 'O Último Faroleiro', 'Memorize as pistas dos navios, divida o combustível e suba o farol. Só um faroleiro vai acender a luz.', 'Jogar no Roblox ↗', 'Arte do jogo do último faroleiro'],
+      ['Em teste', 'Pequeno Aeroporto', 'Separe as malas e deixe passagem para a carga. Vença o duelo de cartas para chegar à final, em que só um avião pode se mover por turno.', 'Ver as quatro provas', 'Dois aviões na pista de táxi'],
+      ['Em teste', 'Aquário Após o Fechamento', 'Você e seu rival bloqueiam um cano cada e recebem o mesmo circuito. Ajuste duas válvulas para encher os tanques sem mandar água ao tanque de perigo.', 'Experimentar o desafio solo', 'Sala de controle com a meta e a quantidade de água em cada tanque']
+    ]},
+  es: {
+    language: 'Idioma', title: 'Juegos', ready: 'En el puerto, selecciona 출항 준비 (Listo). La travesía empieza con 6 jugadores listos en el mismo servidor. Pueden participar hasta 8.',
+    games: [
+      ['Disponible · A partir de 16 años', 'El último farero', 'Recuerda las pistas de los barcos, reparte el combustible y sube al faro. Solo un farero encenderá la luz.', 'Jugar en Roblox ↗', 'Ilustración del juego del último farero'],
+      ['En pruebas', 'Pequeño aeropuerto', 'Clasifica maletas y deja paso a la carga. Gana el duelo de cartas para llegar a la final, donde solo puedes mover un avión por turno.', 'Ver las cuatro pruebas', 'Dos aviones en la calle de rodaje'],
+      ['En pruebas', 'Acuario tras el cierre', 'Tu rival y tú bloquean un tubo cada uno y reciben el mismo circuito. Ajusta dos válvulas para llenar los tanques sin enviar agua al de peligro.', 'Probar el reto individual', 'Sala de control con las metas y el agua que llegó a cada tanque']
+    ]}
+};
+function languageFor(locale) {
+  const base = locale.toLowerCase().split('-')[0];
+  return base === 'pt' ? 'pt-BR' : ['es', 'en', 'ko'].includes(base) ? base : null;
+}
+function showLanguage(lang) {
+  const copy = translations[lang];
+  document.documentElement.lang = lang;
+  document.title = 'Big Brain Bash · ' + (copy?.title ?? '게임 모음');
+  select.value = lang;
+  const puzzleLink = cards[2].querySelector('a');
+  const puzzlePath = puzzleLink.getAttribute('href').split('?')[0];
+  puzzleLink.setAttribute('href', puzzlePath + '?lang=' + encodeURIComponent(lang));
+  select.setAttribute('aria-label', copy?.language ?? '언어');
+  picker.querySelector('span').textContent = copy?.language ?? '언어';
+  cards.forEach((card, index) => {
+    const words = copy?.games[index] ?? original[index].words;
+    fields.forEach((field, i) => { card.querySelector(field).textContent = words[i]; });
+    card.querySelector('img').alt = words[4] ?? original[index].alt;
+  });
+  if (copy) instructions.textContent = copy.ready;
+  else instructions.replaceChildren(...koreanInstructions.cloneNode(true).childNodes);
+  const event = document.querySelector('#harbor-event');
+  const eventLabels = {ko: '항구 플레이테스트 일정', en: 'Harbor playtest details', 'pt-BR': 'Teste no porto', es: 'Prueba en el puerto'};
+  event.querySelector('a').textContent = eventLabels[lang] + ' ↗';
+  const start = new Date(event.querySelector('time').dateTime);
+  const end = new Date('2026-12-12T21:45:00Z');
+  const localTime = new Intl.DateTimeFormat(lang, {month:'short', day:'numeric', hour:'numeric', minute:'2-digit', timeZoneName:'short'});
+  event.querySelector('time').textContent = localTime.formatRange(start, end);
+  event.hidden = Date.now() >= end.getTime();
+}
+const preferred = (navigator.languages ?? [navigator.language]).map(languageFor).find(Boolean);
+showLanguage(preferred ?? 'en');
+picker.hidden = false;
+select.addEventListener('change', () => showLanguage(select.value));
+</script>
+</html>
