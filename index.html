@@ -69,6 +69,7 @@ a:focus-visible { outline: 3px solid #e79923; outline-offset: 3px }
         <h2>문 닫는 수족관</h2>
         <p>두 선수가 관을 하나씩 막으면 둘 다 같은 물길을 받습니다. 두 밸브를 돌려 수조를 채우고 위험 격실은 비워 두세요.</p>
         <a href="assets/aquarium-valves.html">혼자 물길 퍼즐 풀기</a>
+        <div><a id="aquarium-video" href="assets/aquarium-play.mp4">수조와 밸브 조작 보기 · 12초</a></div>
       </div>
     </article>
   </div>
@@ -119,6 +120,8 @@ function showLanguage(lang) {
   const puzzleLink = cards[2].querySelector('a');
   const puzzlePath = puzzleLink.getAttribute('href').split('?')[0];
   puzzleLink.setAttribute('href', puzzlePath + '?lang=' + encodeURIComponent(lang));
+  const videoLabels = {ko: '수조와 밸브 조작 보기 · 12초', en: 'Watch the tanks and valves · 12 sec', 'pt-BR': 'Ver os tanques e as válvulas · 12 s', es: 'Ver los tanques y las válvulas · 12 s'};
+  document.querySelector('#aquarium-video').textContent = videoLabels[lang];
   select.setAttribute('aria-label', copy?.language ?? '언어');
   picker.querySelector('span').textContent = copy?.language ?? '언어';
   cards.forEach((card, index) => {
