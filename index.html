@@ -45,6 +45,7 @@ a:focus-visible { outline: 3px solid #e79923; outline-offset: 3px }
       <p>배의 단서를 기억하고 연료를 나눠 쓰며 등대를 오르세요. 마지막에 불을 밝힐 사람은 한 명입니다.</p>
       <p>항구에서 <strong>출항 준비</strong>를 누르세요. 같은 서버에서 6~8명이 준비하면 출항합니다. 먼저 도착했다면 <strong>신호 연습</strong>으로 퍼즐을 풀어 보세요. <strong>연습 끝내기</strong>를 누르면 항구로 돌아옵니다.</p>
       <a href="https://www.roblox.com/join/xbkxa">Roblox에서 플레이 ↗</a>
+      <div><a id="lighthouse-video" href="assets/lighthouse-playtest.mp4">등대지기 플레이 영상 · 12초</a></div>
       <div id="harbor-event" hidden>
         <a href="https://www.roblox.com/events/4176408993815724682"></a>
         <time datetime="2026-12-12T21:00:00Z"></time> <a class="calendar" href="assets/harbor-playtest.ics" download>달력에 저장</a>
@@ -122,6 +123,8 @@ function showLanguage(lang) {
   puzzleLink.setAttribute('href', puzzlePath + '?lang=' + encodeURIComponent(lang));
   const videoLabels = {ko: '수조와 밸브 조작 보기 · 12초', en: 'Watch the tanks and valves · 12 sec', 'pt-BR': 'Ver os tanques e as válvulas · 12 s', es: 'Ver los tanques y las válvulas · 12 s'};
   document.querySelector('#aquarium-video').textContent = videoLabels[lang];
+  const lighthouseLabels = {ko: '등대지기 플레이 영상 · 12초', en: 'Watch lighthouse gameplay · 12 sec', 'pt-BR': 'Ver o jogo do farol · 12 s', es: 'Ver el juego del faro · 12 s'};
+  document.querySelector('#lighthouse-video').textContent = lighthouseLabels[lang];
   select.setAttribute('aria-label', copy?.language ?? '언어');
   picker.querySelector('span').textContent = copy?.language ?? '언어';
   cards.forEach((card, index) => {
