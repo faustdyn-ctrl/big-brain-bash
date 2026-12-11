@@ -137,7 +137,8 @@ function showLanguage(lang) {
   event.hidden = Date.now() >= end.getTime();
 }
 const preferred = (navigator.languages ?? [navigator.language]).map(languageFor).find(Boolean);
-showLanguage(preferred ?? 'en');
+const sharedLanguage = languageFor(new URLSearchParams(location.search).get('lang') ?? '');
+showLanguage(sharedLanguage ?? preferred ?? 'en');
 picker.hidden = false;
 select.addEventListener('change', () => showLanguage(select.value));
 </script>
