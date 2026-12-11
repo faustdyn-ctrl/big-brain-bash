@@ -14,6 +14,7 @@ select,button{font:inherit;min-height:44px;border:1px solid #86a5a1;border-radiu
 select{display:block;width:100%;background:#edf2e8;color:#12303a}button{cursor:pointer;font-weight:bold;background:#d4f49e;color:#152b26}
 button.secondary{background:transparent;color:#e6f5ed}.goals span{background:#21434a;border-left:4px solid #92cfc7;padding:6px 10px}.goals .danger{border-color:#ffad88}
 output{display:block;font-weight:bold;margin:12px 0}.actions{display:flex;gap:10px;flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:#b9ece1;text-underline-offset:3px}
 </style>
 <main>
 <h1>문 닫는 수족관</h1>
@@ -23,6 +24,7 @@ output{display:block;font-weight:bold;margin:12px 0}.actions{display:flex;gap:10
 <div class="controls"><label>앞 밸브<select id="front"></select></label><label>뒤 밸브<select id="back"></select></label></div>
 <div class="actions"><button id="send">물 보내기</button><button id="next" class="secondary">다음 문제</button></div>
 <output id="result" aria-live="polite"></output>
+<nav><a id="lighthouse" href="../index.html#lighthouse">마지막 등대지기 참가 안내</a></nav>
 </main>
 <script>
 "use strict";
@@ -31,6 +33,7 @@ const levels = [[2,1,0],[2,0,1],[1,2,0],[1,0,2],[0,1,2],[0,2,1]];
 const valves = [[0,1,2],[0,2,1],[1,0,2]];
 const locales = {
   ko: {
+    lighthouse:"마지막 등대지기 참가 안내",
     title:"문 닫는 수족관", intro:"앞뒤 밸브를 돌려 두 수조에 필요한 만큼 물을 보내세요. 위험 격실은 비워 두세요.",
     stages:["앞 밸브","상단","하단","뒤 밸브"], settings:["직통","2번과 3번 교환","1번과 2번 교환"],
     send:"물 보내기", next:"다음 문제", goal:"수조 · 목표", danger:"위험 격실 · 목표",
@@ -39,24 +42,27 @@ const locales = {
     outcomes:["두 수조를 채웠어요!","위험 격실에 물이 들어갔어요.","안전하지만 수조의 물 양을 다시 맞춰 보세요."]
   },
   en: {
+    lighthouse:"How to join The Last Lighthouse",
     title:"Aquarium After Hours", intro:"Turn both valves to fill the two tanks to their targets. Keep the danger tank empty.",
-    stages:["Inlet","Upper","Lower","Outlet"], settings:["Straight through","Swap 2 and 3","Swap 1 and 2"],
+    stages:["Front","Upper","Lower","Rear"], settings:["Straight through","Swap 2 and 3","Swap 1 and 2"],
     send:"Send water", next:"Next puzzle", goal:"Tank · target", danger:"Danger tank · target",
     closures:["Upper pipe blocked. Lanes 1 and 2 swap.","Both pipes blocked. Lanes 1 and 2 swap first, then lanes 2 and 3.","Lower pipe blocked. Lanes 2 and 3 swap."],
     flow:"From top to bottom, the inlets supply 2, 1 and 0 units. Water passes through four stages to reach A, B and C.",
     outcomes:["Both tanks hit their targets!","Water reached the danger tank.","The danger tank is empty. Adjust the valves to hit both targets."]
   },
   pt: {
+    lighthouse:"Como jogar O Último Faroleiro",
     title:"Aquário Após o Fechamento", intro:"Gire as duas válvulas para atingir a meta de cada tanque. Deixe o tanque de perigo vazio.",
-    stages:["Entrada","Superior","Inferior","Saída"], settings:["Em linha reta","Trocar 2 e 3","Trocar 1 e 2"],
+    stages:["Válvula 1","Superior","Inferior","Válvula 2"], settings:["Em linha reta","Trocar 2 e 3","Trocar 1 e 2"],
     send:"Enviar água", next:"Próximo desafio", goal:"Tanque · meta", danger:"Tanque de perigo · meta",
     closures:["Cano superior bloqueado. As vias 1 e 2 trocam de posição.","Os dois canos estão bloqueados. Primeiro trocam as vias 1 e 2, depois as vias 2 e 3.","Cano inferior bloqueado. As vias 2 e 3 trocam de posição."],
     flow:"De cima para baixo, as entradas fornecem 2, 1 e 0 unidades. A água passa por quatro trechos até chegar a A, B e C.",
     outcomes:["Os dois tanques atingiram a meta!","A água chegou ao tanque de perigo.","O tanque de perigo está vazio. Ajuste as válvulas para atingir as duas metas."]
   },
   es: {
+    lighthouse:"Cómo jugar a El último farero",
     title:"Acuario tras el cierre", intro:"Gira las dos válvulas hasta que cada tanque reciba la cantidad indicada. Deja vacío el tanque de peligro.",
-    stages:["Entrada","Superior","Inferior","Salida"], settings:["Paso directo","Intercambiar 2 y 3","Intercambiar 1 y 2"],
+    stages:["Válvula 1","Superior","Inferior","Válvula 2"], settings:["Paso directo","Intercambiar 2 y 3","Intercambiar 1 y 2"],
     send:"Enviar agua", next:"Siguiente reto", goal:"Tanque · objetivo", danger:"Tanque de peligro · objetivo",
     closures:["Tubo superior bloqueado. Se intercambian los canales 1 y 2.","Ambos tubos están bloqueados. Primero se intercambian los canales 1 y 2 y después los canales 2 y 3.","Tubo inferior bloqueado. Se intercambian los canales 2 y 3."],
     flow:"De arriba abajo, las entradas aportan 2, 1 y 0 unidades. El agua pasa por cuatro tramos hasta llegar a A, B y C.",
@@ -68,6 +74,8 @@ const base = requested.toLowerCase().split("-")[0];
 const lang = Object.hasOwn(locales,base) ? base : "en";
 const copy = locales[lang];
 document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
+el("lighthouse").textContent = copy.lighthouse;
+el("lighthouse").href = "../index.html?lang=" + document.documentElement.lang + "#lighthouse";
 document.title = document.querySelector("h1").textContent = copy.title;
 document.querySelector("main > p").textContent = copy.intro;
 el("front").parentElement.firstChild.textContent = copy.stages[0];
