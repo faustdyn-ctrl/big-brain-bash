@@ -43,7 +43,7 @@ a:focus-visible { outline: 3px solid #e79923; outline-offset: 3px }
       <span class="stage">공개 · 16세 이상</span>
       <h2>마지막 등대지기</h2>
       <p>배의 단서를 기억하고 연료를 나눠 쓰며 등대를 오르세요. 마지막에 불을 밝힐 사람은 한 명입니다.</p>
-      <p>항구에서 <strong>출항 준비</strong>를 누르세요. 같은 서버에서 6명이 준비하면 출항할 수 있습니다. 한 판에 최대 8명이 함께합니다.</p>
+      <p>항구에서 <strong>출항 준비</strong>를 누르세요. 같은 서버에서 6~8명이 준비하면 출항합니다. 먼저 도착했다면 <strong>신호 연습</strong>으로 퍼즐을 풀어 보세요. <strong>연습 끝내기</strong>를 누르면 항구로 돌아옵니다.</p>
       <a href="https://www.roblox.com/join/xbkxa">Roblox에서 플레이 ↗</a>
       <div id="harbor-event" hidden>
         <a href="https://www.roblox.com/events/4176408993815724682"></a>
@@ -86,21 +86,21 @@ const instructions = cards[0].querySelectorAll('p')[1];
 const koreanInstructions = instructions.cloneNode(true);
 const translations = {
   en: {
-    language: 'Language', title: 'Games', ready: 'In-game instructions are in Korean. At the harbor, select 출항 준비 (Ready). A voyage starts with 6 ready players on the same server. Up to 8 can join.',
+    language: 'Language', title: 'Games', ready: 'The controls are in Korean. Select 출항 준비 (Ready) at the harbor. A crew of 6–8 can sail together on one server. Arrived early? Try 신호 연습 (signal practice) on your own, then select 연습 끝내기 to return.',
     games: [
       ['Live · Ages 16+', 'The Last Lighthouse', 'Remember the clues from passing ships, ration your fuel and climb the lighthouse. Only one keeper gets to light the beacon.', 'Play on Roblox ↗', 'The Last Lighthouse game artwork'],
       ['In playtesting', 'Small Airport', 'Sort bags and leave a path for incoming cargo. Win the card duel to reach the final, where you can move only one plane per turn.', 'Watch all four events', 'Two planes on the airport taxiway'],
       ['In playtesting', 'Aquarium After Hours', 'You and your rival each block a pipe, then face the same waterway. Set two valves to fill the tanks and keep water out of the danger tank.', 'Try the solo puzzle', 'Aquarium control room showing the target and actual water levels']
     ]},
   'pt-BR': {
-    language: 'Idioma', title: 'Jogos', ready: 'As instruções do jogo estão em coreano. No porto, selecione 출항 준비 (Pronto). A viagem começa com 6 jogadores prontos no mesmo servidor. Cabem até 8.',
+    language: 'Idioma', title: 'Jogos', ready: 'Os controles estão em coreano. No porto, toque em 출항 준비 (Pronto). A viagem começa com 6 a 8 jogadores prontos no mesmo servidor. Chegou cedo? Toque em 신호 연습 para treinar os sinais a sós e em 연습 끝내기 para voltar.',
     games: [
       ['Disponível · 16 anos ou mais', 'O Último Faroleiro', 'Memorize as pistas dos navios, divida o combustível e suba o farol. Só um faroleiro vai acender a luz.', 'Jogar no Roblox ↗', 'Arte do jogo do último faroleiro'],
       ['Em teste', 'Pequeno Aeroporto', 'Separe as malas e deixe passagem para a carga. Vença o duelo de cartas para chegar à final, em que só um avião pode se mover por turno.', 'Ver as quatro provas', 'Dois aviões na pista de táxi'],
       ['Em teste', 'Aquário Após o Fechamento', 'Você e seu rival bloqueiam um cano cada e recebem o mesmo circuito. Ajuste duas válvulas para encher os tanques sem mandar água ao tanque de perigo.', 'Experimentar o desafio solo', 'Sala de controle com a meta e a quantidade de água em cada tanque']
     ]},
   es: {
-    language: 'Idioma', title: 'Juegos', ready: 'Las instrucciones del juego están en coreano. En el puerto, selecciona 출항 준비 (Listo). La travesía empieza con 6 jugadores listos en el mismo servidor. Pueden participar hasta 8.',
+    language: 'Idioma', title: 'Juegos', ready: 'Los controles están en coreano. En el puerto, pulsa 출항 준비 (Listo). Cuando hay de 6 a 8 jugadores listos en el mismo servidor, el grupo zarpa. ¿Llegaste temprano? Pulsa 신호 연습 para practicar las señales a solas y 연습 끝내기 para volver.',
     games: [
       ['Disponible · A partir de 16 años', 'El último farero', 'Recuerda las pistas de los barcos, reparte el combustible y sube al faro. Solo un farero encenderá la luz.', 'Jugar en Roblox ↗', 'Ilustración del juego del último farero'],
       ['En pruebas', 'Pequeño aeropuerto', 'Clasifica maletas y deja paso a la carga. Gana el duelo de cartas para llegar a la final, donde solo puedes mover un avión por turno.', 'Ver las cuatro pruebas', 'Dos aviones en la calle de rodaje'],
