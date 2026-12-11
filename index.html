@@ -48,6 +48,7 @@ a:focus-visible { outline: 3px solid #e79923; outline-offset: 3px }
       <div id="harbor-event" hidden>
         <a href="https://www.roblox.com/events/4176408993815724682"></a>
         <time datetime="2026-12-12T21:00:00Z"></time> <a class="calendar" href="assets/harbor-playtest.ics" download>달력에 저장</a>
+        <div><a class="crew" href="https://github.com/faustdyn-ctrl/big-brain-bash/issues/1">모집글 보기 · 참가 댓글 남기기</a></div>
       </div>
     </div>
   </article>
@@ -132,6 +133,8 @@ function showLanguage(lang) {
   event.querySelector('a').textContent = eventLabels[lang] + ' ↗';
   const calendarLabels = {ko: '달력에 저장', en: 'Add to calendar', 'pt-BR': 'Adicionar ao calendário', es: 'Añadir al calendario'};
   event.querySelector('.calendar').textContent = calendarLabels[lang];
+  const crewLabels = {ko: '모집글 보기 · 참가 댓글 남기기', en: 'Join the crew discussion', 'pt-BR': 'Conversar com a tripulação', es: 'Hablar con la tripulación'};
+  event.querySelector('.crew').textContent = crewLabels[lang];
   const start = new Date(event.querySelector('time').dateTime);
   const end = new Date('2026-12-12T21:45:00Z');
   const localTime = new Intl.DateTimeFormat(lang, {month:'short', day:'numeric', hour:'numeric', minute:'2-digit', timeZoneName:'short'});
