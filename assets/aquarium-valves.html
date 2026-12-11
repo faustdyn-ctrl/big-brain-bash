@@ -143,7 +143,11 @@ function shuffle() {
     const j=Math.floor(Math.random()*(i+1)); [deck[i],deck[j]]=[deck[j],deck[i]];
   }
 }
-el("send").onclick=()=>{submitted=true;draw();};
+el("send").onclick = () => {
+  submitted = true;
+  draw();
+  el("result").scrollIntoView({block:"nearest"});
+};
 el("next").onclick=()=>{index=(index+1)%deck.length;if (!index) shuffle();showBoard();};
 window.addEventListener("resize",draw);
 shuffle();showBoard();
