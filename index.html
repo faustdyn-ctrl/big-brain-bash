@@ -47,7 +47,7 @@ a:focus-visible { outline: 3px solid #e79923; outline-offset: 3px }
       <a href="https://www.roblox.com/games/128793395866088">Roblox에서 플레이 ↗</a>
       <div id="harbor-event" hidden>
         <a href="https://www.roblox.com/events/4176408993815724682"></a>
-        <time datetime="2026-12-12T21:00:00Z"></time>
+        <time datetime="2026-12-12T21:00:00Z"></time> <a class="calendar" href="assets/harbor-playtest.ics" download>달력에 저장</a>
       </div>
     </div>
   </article>
@@ -85,21 +85,21 @@ const instructions = cards[0].querySelectorAll('p')[1];
 const koreanInstructions = instructions.cloneNode(true);
 const translations = {
   en: {
-    language: 'Language', title: 'Games', ready: 'At the harbor, select 출항 준비 (Ready). A voyage starts with 6 ready players on the same server. Up to 8 can join.',
+    language: 'Language', title: 'Games', ready: 'In-game instructions are in Korean. At the harbor, select 출항 준비 (Ready). A voyage starts with 6 ready players on the same server. Up to 8 can join.',
     games: [
       ['Live · Ages 16+', 'The Last Lighthouse', 'Remember the clues from passing ships, ration your fuel and climb the lighthouse. Only one keeper gets to light the beacon.', 'Play on Roblox ↗', 'The Last Lighthouse game artwork'],
       ['In playtesting', 'Small Airport', 'Sort bags and leave a path for incoming cargo. Win the card duel to reach the final, where you can move only one plane per turn.', 'Watch all four events', 'Two planes on the airport taxiway'],
       ['In playtesting', 'Aquarium After Hours', 'You and your rival each block a pipe, then face the same waterway. Set two valves to fill the tanks and keep water out of the danger tank.', 'Try the solo puzzle', 'Aquarium control room showing the target and actual water levels']
     ]},
   'pt-BR': {
-    language: 'Idioma', title: 'Jogos', ready: 'No porto, selecione 출항 준비 (Pronto). A viagem começa com 6 jogadores prontos no mesmo servidor. Cabem até 8.',
+    language: 'Idioma', title: 'Jogos', ready: 'As instruções do jogo estão em coreano. No porto, selecione 출항 준비 (Pronto). A viagem começa com 6 jogadores prontos no mesmo servidor. Cabem até 8.',
     games: [
       ['Disponível · 16 anos ou mais', 'O Último Faroleiro', 'Memorize as pistas dos navios, divida o combustível e suba o farol. Só um faroleiro vai acender a luz.', 'Jogar no Roblox ↗', 'Arte do jogo do último faroleiro'],
       ['Em teste', 'Pequeno Aeroporto', 'Separe as malas e deixe passagem para a carga. Vença o duelo de cartas para chegar à final, em que só um avião pode se mover por turno.', 'Ver as quatro provas', 'Dois aviões na pista de táxi'],
       ['Em teste', 'Aquário Após o Fechamento', 'Você e seu rival bloqueiam um cano cada e recebem o mesmo circuito. Ajuste duas válvulas para encher os tanques sem mandar água ao tanque de perigo.', 'Experimentar o desafio solo', 'Sala de controle com a meta e a quantidade de água em cada tanque']
     ]},
   es: {
-    language: 'Idioma', title: 'Juegos', ready: 'En el puerto, selecciona 출항 준비 (Listo). La travesía empieza con 6 jugadores listos en el mismo servidor. Pueden participar hasta 8.',
+    language: 'Idioma', title: 'Juegos', ready: 'Las instrucciones del juego están en coreano. En el puerto, selecciona 출항 준비 (Listo). La travesía empieza con 6 jugadores listos en el mismo servidor. Pueden participar hasta 8.',
     games: [
       ['Disponible · A partir de 16 años', 'El último farero', 'Recuerda las pistas de los barcos, reparte el combustible y sube al faro. Solo un farero encenderá la luz.', 'Jugar en Roblox ↗', 'Ilustración del juego del último farero'],
       ['En pruebas', 'Pequeño aeropuerto', 'Clasifica maletas y deja paso a la carga. Gana el duelo de cartas para llegar a la final, donde solo puedes mover un avión por turno.', 'Ver las cuatro pruebas', 'Dos aviones en la calle de rodaje'],
@@ -130,6 +130,8 @@ function showLanguage(lang) {
   const event = document.querySelector('#harbor-event');
   const eventLabels = {ko: '항구 플레이테스트 일정', en: 'Harbor playtest details', 'pt-BR': 'Teste no porto', es: 'Prueba en el puerto'};
   event.querySelector('a').textContent = eventLabels[lang] + ' ↗';
+  const calendarLabels = {ko: '달력에 저장', en: 'Add to calendar', 'pt-BR': 'Adicionar ao calendário', es: 'Añadir al calendario'};
+  event.querySelector('.calendar').textContent = calendarLabels[lang];
   const start = new Date(event.querySelector('time').dateTime);
   const end = new Date('2026-12-12T21:45:00Z');
   const localTime = new Intl.DateTimeFormat(lang, {month:'short', day:'numeric', hour:'numeric', minute:'2-digit', timeZoneName:'short'});
