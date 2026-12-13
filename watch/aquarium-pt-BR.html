@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aquário Após o Fechamento · Big Brain Bash</title>
+<meta name="description" content="Em teste · Você e seu rival bloqueiam um cano cada e recebem o mesmo circuito. Ajuste duas válvulas para encher os tanques sem mandar água ao tanque de perigo.">
+<link rel="canonical" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-pt-BR.html">
+<meta property="og:url" content="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-pt-BR.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Aquário Após o Fechamento · Big Brain Bash">
+<meta property="og:description" content="Em teste · Você e seu rival bloqueiam um cano cada e recebem o mesmo circuito. Ajuste duas válvulas para encher os tanques sem mandar água ao tanque de perigo.">
+<meta property="og:image" content="https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Aquarium-After-Hours-PT-BR-title.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Aquário Após o Fechamento">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="watch.css">
+</head>
+<body>
+<main>
+<header><a href="../index.html?lang=pt-BR">Big Brain Bash</a><a href="../index.html?lang=pt-BR#aquarium">Jogos ↗</a></header>
+<a class="trailer" aria-label="한국어" href="../assets/trailers/Aquarium-After-Hours-PT-BR-30s.mp4" hidden><img alt="Aquário Após o Fechamento" width="1280" height="720" src="../assets/trailers/Aquarium-After-Hours-PT-BR-title.jpg"><span></span></a>
+<video controls playsinline preload="none" aria-label="Aquário Após o Fechamento" poster="../assets/trailers/Aquarium-After-Hours-PT-BR-title.jpg" src="../assets/trailers/Aquarium-After-Hours-PT-BR-30s.mp4"><a href="../assets/trailers/Aquarium-After-Hours-PT-BR-30s.mp4">Aquário Após o Fechamento</a></video>
+<section>
+<small>Em teste · 00:30</small>
+<h1>Aquário Após o Fechamento</h1>
+<p>Você e seu rival bloqueiam um cano cada e recebem o mesmo circuito. Ajuste duas válvulas para encher os tanques sem mandar água ao tanque de perigo.</p>
+
+<a class="action" href="../assets/aquarium-valves.html?lang=pt-BR">Experimentar o desafio solo</a>
+</section>
+<footer><a href="aquarium-en-US.html" lang="en-US" hreflang="en-US">English</a><a href="aquarium-es-419.html" lang="es-419" hreflang="es-419">Español</a><a href="aquarium-pt-BR.html" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português</a><a href="aquarium-ko.html" lang="ko" hreflang="ko">한국어</a></footer>
+</main>
+<script>
+const player = document.querySelector("video");
+const cover = document.querySelector(".trailer");
+function showCover() {
+  player.hidden = true;
+  cover.hidden = false;
+}
+showCover();
+cover.addEventListener("click", event => {
+  if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  cover.hidden = true;
+  player.hidden = false;
+  player.focus({preventScroll:true});
+  player.play().catch(() => {
+    if (player.error) {
+      location.href = cover.href;
+    }
+  });
+});
+player.addEventListener("ended", showCover);
+</script>
+</body>
+</html>

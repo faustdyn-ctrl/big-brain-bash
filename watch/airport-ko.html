@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>작은 공항 · Big Brain Bash</title>
+<meta name="description" content="로컬 검수 중 · 가방을 분류하고 화물이 지나갈 길을 남겨 두세요. 카드 대결을 통과하면, 한 턴에 한 대씩 비행기를 움직이는 결승이 기다립니다.">
+<link rel="canonical" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-ko.html">
+<meta property="og:url" content="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-ko.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="작은 공항 · Big Brain Bash">
+<meta property="og:description" content="로컬 검수 중 · 가방을 분류하고 화물이 지나갈 길을 남겨 두세요. 카드 대결을 통과하면, 한 턴에 한 대씩 비행기를 움직이는 결승이 기다립니다.">
+<meta property="og:image" content="https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Small-Airport-KR-title.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="작은 공항">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="watch.css">
+</head>
+<body>
+<main>
+<header><a href="../index.html?lang=ko">Big Brain Bash</a><a href="../index.html?lang=ko#airport">게임 모음 ↗</a></header>
+<a class="trailer" aria-label="한국어" href="../assets/trailers/Small-Airport-KR-30s.mp4" hidden><img alt="작은 공항" width="1280" height="720" src="../assets/trailers/Small-Airport-KR-title.jpg"><span></span></a>
+<video controls playsinline preload="none" aria-label="작은 공항" poster="../assets/trailers/Small-Airport-KR-title.jpg" src="../assets/trailers/Small-Airport-KR-30s.mp4"><a href="../assets/trailers/Small-Airport-KR-30s.mp4">작은 공항</a></video>
+<section>
+<small>로컬 검수 중 · 00:30</small>
+<h1>작은 공항</h1>
+<p>가방을 분류하고 화물이 지나갈 길을 남겨 두세요. 카드 대결을 통과하면, 한 턴에 한 대씩 비행기를 움직이는 결승이 기다립니다.</p>
+
+<a class="action" href="../assets/small-airport-r30c-four-events.mp4">네 종목 플레이 영상 보기</a>
+</section>
+<footer><a href="airport-en-US.html" lang="en-US" hreflang="en-US">English</a><a href="airport-es-419.html" lang="es-419" hreflang="es-419">Español</a><a href="airport-pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português</a><a href="airport-ko.html" lang="ko" hreflang="ko" aria-current="page">한국어</a></footer>
+</main>
+<script>
+const player = document.querySelector("video");
+const cover = document.querySelector(".trailer");
+function showCover() {
+  player.hidden = true;
+  cover.hidden = false;
+}
+showCover();
+cover.addEventListener("click", event => {
+  if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  cover.hidden = true;
+  player.hidden = false;
+  player.focus({preventScroll:true});
+  player.play().catch(() => {
+    if (player.error) {
+      location.href = cover.href;
+    }
+  });
+});
+player.addEventListener("ended", showCover);
+</script>
+</body>
+</html>

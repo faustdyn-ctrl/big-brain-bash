@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aquarium After Hours · Big Brain Bash</title>
+<meta name="description" content="In playtesting · You and your rival each block a pipe, then face the same waterway. Set two valves to fill the tanks and keep water out of the danger tank.">
+<link rel="canonical" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-en-US.html">
+<meta property="og:url" content="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-en-US.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Aquarium After Hours · Big Brain Bash">
+<meta property="og:description" content="In playtesting · You and your rival each block a pipe, then face the same waterway. Set two valves to fill the tanks and keep water out of the danger tank.">
+<meta property="og:image" content="https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Aquarium-After-Hours-EN-title.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Aquarium After Hours">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="watch.css">
+</head>
+<body>
+<main>
+<header><a href="../index.html?lang=en-US">Big Brain Bash</a><a href="../index.html?lang=en-US#aquarium">Games ↗</a></header>
+<a class="trailer" aria-label="한국어" href="../assets/trailers/Aquarium-After-Hours-EN-30s.mp4" hidden><img alt="Aquarium After Hours" width="1280" height="720" src="../assets/trailers/Aquarium-After-Hours-EN-title.jpg"><span></span></a>
+<video controls playsinline preload="none" aria-label="Aquarium After Hours" poster="../assets/trailers/Aquarium-After-Hours-EN-title.jpg" src="../assets/trailers/Aquarium-After-Hours-EN-30s.mp4"><a href="../assets/trailers/Aquarium-After-Hours-EN-30s.mp4">Aquarium After Hours</a></video>
+<section>
+<small>In playtesting · 00:30</small>
+<h1>Aquarium After Hours</h1>
+<p>You and your rival each block a pipe, then face the same waterway. Set two valves to fill the tanks and keep water out of the danger tank.</p>
+
+<a class="action" href="../assets/aquarium-valves.html?lang=en">Try the solo puzzle</a>
+</section>
+<footer><a href="aquarium-en-US.html" lang="en-US" hreflang="en-US" aria-current="page">English</a><a href="aquarium-es-419.html" lang="es-419" hreflang="es-419">Español</a><a href="aquarium-pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português</a><a href="aquarium-ko.html" lang="ko" hreflang="ko">한국어</a></footer>
+</main>
+<script>
+const player = document.querySelector("video");
+const cover = document.querySelector(".trailer");
+function showCover() {
+  player.hidden = true;
+  cover.hidden = false;
+}
+showCover();
+cover.addEventListener("click", event => {
+  if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  cover.hidden = true;
+  player.hidden = false;
+  player.focus({preventScroll:true});
+  player.play().catch(() => {
+    if (player.error) {
+      location.href = cover.href;
+    }
+  });
+});
+player.addEventListener("ended", showCover);
+</script>
+</body>
+</html>

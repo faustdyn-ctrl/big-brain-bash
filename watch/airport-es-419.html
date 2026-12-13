@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pequeño aeropuerto · Big Brain Bash</title>
+<meta name="description" content="En pruebas · Clasifica maletas y deja paso a la carga. Gana el duelo de cartas para llegar a la final, donde solo puedes mover un avión por turno.">
+<link rel="canonical" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-es-419.html">
+<meta property="og:url" content="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-es-419.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Pequeño aeropuerto · Big Brain Bash">
+<meta property="og:description" content="En pruebas · Clasifica maletas y deja paso a la carga. Gana el duelo de cartas para llegar a la final, donde solo puedes mover un avión por turno.">
+<meta property="og:image" content="https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Small-Airport-ES-419-title.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Pequeño aeropuerto">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="watch.css">
+</head>
+<body>
+<main>
+<header><a href="../index.html?lang=es-419">Big Brain Bash</a><a href="../index.html?lang=es-419#airport">Juegos ↗</a></header>
+<a class="trailer" aria-label="한국어" href="../assets/trailers/Small-Airport-ES-419-30s.mp4" hidden><img alt="Pequeño aeropuerto" width="1280" height="720" src="../assets/trailers/Small-Airport-ES-419-title.jpg"><span></span></a>
+<video controls playsinline preload="none" aria-label="Pequeño aeropuerto" poster="../assets/trailers/Small-Airport-ES-419-title.jpg" src="../assets/trailers/Small-Airport-ES-419-30s.mp4"><a href="../assets/trailers/Small-Airport-ES-419-30s.mp4">Pequeño aeropuerto</a></video>
+<section>
+<small>En pruebas · 00:30</small>
+<h1>Pequeño aeropuerto</h1>
+<p>Clasifica maletas y deja paso a la carga. Gana el duelo de cartas para llegar a la final, donde solo puedes mover un avión por turno.</p>
+
+<a class="action" href="../assets/small-airport-r30c-four-events.mp4">Ver las cuatro pruebas</a>
+</section>
+<footer><a href="airport-en-US.html" lang="en-US" hreflang="en-US">English</a><a href="airport-es-419.html" lang="es-419" hreflang="es-419" aria-current="page">Español</a><a href="airport-pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português</a><a href="airport-ko.html" lang="ko" hreflang="ko">한국어</a></footer>
+</main>
+<script>
+const player = document.querySelector("video");
+const cover = document.querySelector(".trailer");
+function showCover() {
+  player.hidden = true;
+  cover.hidden = false;
+}
+showCover();
+cover.addEventListener("click", event => {
+  if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  cover.hidden = true;
+  player.hidden = false;
+  player.focus({preventScroll:true});
+  player.play().catch(() => {
+    if (player.error) {
+      location.href = cover.href;
+    }
+  });
+});
+player.addEventListener("ended", showCover);
+</script>
+</body>
+</html>

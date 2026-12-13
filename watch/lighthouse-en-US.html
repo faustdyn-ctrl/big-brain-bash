@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Last Lighthouse · Big Brain Bash</title>
+<meta name="description" content="Live · Ages 16+ · Remember the clues from passing ships, ration your fuel and climb the lighthouse. Only one keeper gets to light the beacon.">
+<link rel="canonical" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-en-US.html">
+<meta property="og:url" content="https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-en-US.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The Last Lighthouse · Big Brain Bash">
+<meta property="og:description" content="Live · Ages 16+ · Remember the clues from passing ships, ration your fuel and climb the lighthouse. Only one keeper gets to light the beacon.">
+<meta property="og:image" content="https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/The-Last-Lighthouse-EN-title.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="The Last Lighthouse">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="watch.css">
+</head>
+<body>
+<main>
+<header><a href="../index.html?lang=en-US">Big Brain Bash</a><a href="../index.html?lang=en-US#lighthouse">Games ↗</a></header>
+<a class="trailer" aria-label="한국어" href="../assets/trailers/The-Last-Lighthouse-EN-30s.mp4" hidden><img alt="The Last Lighthouse" width="1280" height="720" src="../assets/trailers/The-Last-Lighthouse-EN-title.jpg"><span></span></a>
+<video controls playsinline preload="none" aria-label="The Last Lighthouse" poster="../assets/trailers/The-Last-Lighthouse-EN-title.jpg" src="../assets/trailers/The-Last-Lighthouse-EN-30s.mp4"><a href="../assets/trailers/The-Last-Lighthouse-EN-30s.mp4">The Last Lighthouse</a></video>
+<section>
+<small>Live · Ages 16+ · 00:30</small>
+<h1>The Last Lighthouse</h1>
+<p>Remember the clues from passing ships, ration your fuel and climb the lighthouse. Only one keeper gets to light the beacon.</p>
+<p>The controls are in Korean. Select 출항 준비 (Ready) at the harbor. A crew of 6–8 can sail together on one server. Arrived early? Try 신호 연습 (signal practice) on your own, then select 연습 끝내기 to return.</p>
+<a class="action" href="https://www.roblox.com/join/xbkxa">Play on Roblox ↗</a>
+</section>
+<footer><a href="lighthouse-en-US.html" lang="en-US" hreflang="en-US" aria-current="page">English</a><a href="lighthouse-es-419.html" lang="es-419" hreflang="es-419">Español</a><a href="lighthouse-pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português</a><a href="lighthouse-ko.html" lang="ko" hreflang="ko">한국어</a></footer>
+</main>
+<script>
+const player = document.querySelector("video");
+const cover = document.querySelector(".trailer");
+function showCover() {
+  player.hidden = true;
+  cover.hidden = false;
+}
+showCover();
+cover.addEventListener("click", event => {
+  if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  cover.hidden = true;
+  player.hidden = false;
+  player.focus({preventScroll:true});
+  player.play().catch(() => {
+    if (player.error) {
+      location.href = cover.href;
+    }
+  });
+});
+player.addEventListener("ended", showCover);
+</script>
+</body>
+</html>
