@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Acuario tras el cierre · Big Brain Bash</title>
-<meta name="description" content="En pruebas · Tu rival y tú bloquean un tubo cada uno y reciben el mismo circuito. Ajusta dos válvulas para llenar los tanques sin enviar agua al de peligro.">
+<meta name="description" content="En pruebas · ¿Qué tubo bloqueará tu rival? Ajusta dos válvulas para llenar ambos tanques hasta la marca y dejar vacío el tanque de peligro.">
 <link rel="canonical" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-es-419.html">
 <meta property="og:url" content="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-es-419.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:title" content="Acuario tras el cierre · Big Brain Bash">
-<meta property="og:description" content="En pruebas · Tu rival y tú bloquean un tubo cada uno y reciben el mismo circuito. Ajusta dos válvulas para llenar los tanques sin enviar agua al de peligro.">
+<meta property="og:description" content="En pruebas · ¿Qué tubo bloqueará tu rival? Ajusta dos válvulas para llenar ambos tanques hasta la marca y dejar vacío el tanque de peligro.">
 <meta property="og:image" content="https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Aquarium-After-Hours-ES-419-title.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
@@ -21,14 +21,19 @@
 <body>
 <main>
 <header><a href="../index.html?lang=es-419">Big Brain Bash</a><a href="../index.html?lang=es-419#aquarium">Juegos ↗</a></header>
-<a class="trailer" aria-label="한국어" href="../assets/trailers/Aquarium-After-Hours-ES-419-30s.mp4" hidden><img alt="Acuario tras el cierre" width="1280" height="720" src="../assets/trailers/Aquarium-After-Hours-ES-419-title.jpg"><span></span></a>
+<a class="trailer" aria-label="Acuario tras el cierre · Ver tráiler · 30 s" href="../assets/trailers/Aquarium-After-Hours-ES-419-30s.mp4" hidden><img alt="Acuario tras el cierre" width="1280" height="720" src="../assets/trailers/Aquarium-After-Hours-ES-419-title.jpg"><span></span></a>
 <video controls playsinline preload="none" aria-label="Acuario tras el cierre" poster="../assets/trailers/Aquarium-After-Hours-ES-419-title.jpg" src="../assets/trailers/Aquarium-After-Hours-ES-419-30s.mp4"><a href="../assets/trailers/Aquarium-After-Hours-ES-419-30s.mp4">Acuario tras el cierre</a></video>
 <section>
 <small>En pruebas · 00:30</small>
 <h1>Acuario tras el cierre</h1>
-<p>Tu rival y tú bloquean un tubo cada uno y reciben el mismo circuito. Ajusta dos válvulas para llenar los tanques sin enviar agua al de peligro.</p>
+<p>¿Qué tubo bloqueará tu rival? Ajusta dos válvulas para llenar ambos tanques hasta la marca y dejar vacío el tanque de peligro.</p>
 
+<div class="actions">
 <a class="action" href="../assets/aquarium-valves.html?lang=es">Probar el reto individual</a>
+<button type="button" id="copy" hidden>Copiar enlace</button>
+<span id="copy-status" role="status"></span>
+</div>
+<input type="text" aria-label="Copiar enlace" id="url" value="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-es-419.html" readonly hidden>
 </section>
 <footer><a href="aquarium-en-US.html" lang="en-US" hreflang="en-US">English</a><a href="aquarium-es-419.html" lang="es-419" hreflang="es-419" aria-current="page">Español</a><a href="aquarium-pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português</a><a href="aquarium-ko.html" lang="ko" hreflang="ko">한국어</a></footer>
 </main>
@@ -52,7 +57,27 @@ cover.addEventListener("click", event => {
     }
   });
 });
-player.addEventListener("ended", showCover);
+player.addEventListener("ended", () => {
+  const focused = document.activeElement === player;
+  showCover();
+  if (focused) cover.focus({preventScroll:true});
+});
+const copyButton = document.querySelector("#copy");
+const shareUrl = document.querySelector("#url");
+const statusText = document.querySelector("#copy-status");
+copyButton.hidden = false;
+copyButton.addEventListener("click", async () => {
+  statusText.textContent = "";
+  try {
+    await navigator.clipboard.writeText(shareUrl.value);
+    shareUrl.hidden = true;
+    statusText.textContent = "Enlace copiado";
+  } catch {
+    shareUrl.hidden = false;
+    shareUrl.focus();
+    shareUrl.select();
+  }
+});
 </script>
 </body>
 </html>

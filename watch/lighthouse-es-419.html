@@ -21,14 +21,19 @@
 <body>
 <main>
 <header><a href="../index.html?lang=es-419">Big Brain Bash</a><a href="../index.html?lang=es-419#lighthouse">Juegos ↗</a></header>
-<a class="trailer" aria-label="한국어" href="../assets/trailers/The-Last-Lighthouse-ES-419-30s.mp4" hidden><img alt="El último farero" width="1280" height="720" src="../assets/trailers/The-Last-Lighthouse-ES-419-title.jpg"><span></span></a>
+<a class="trailer" aria-label="El último farero · Ver tráiler · 30 s" href="../assets/trailers/The-Last-Lighthouse-ES-419-30s.mp4" hidden><img alt="El último farero" width="1280" height="720" src="../assets/trailers/The-Last-Lighthouse-ES-419-title.jpg"><span></span></a>
 <video controls playsinline preload="none" aria-label="El último farero" poster="../assets/trailers/The-Last-Lighthouse-ES-419-title.jpg" src="../assets/trailers/The-Last-Lighthouse-ES-419-30s.mp4"><a href="../assets/trailers/The-Last-Lighthouse-ES-419-30s.mp4">El último farero</a></video>
 <section>
 <small>Disponible · A partir de 16 años · 00:30</small>
 <h1>El último farero</h1>
 <p>Recuerda las pistas de los barcos, reparte el combustible y sube al faro. Solo un farero encenderá la luz.</p>
 <p>Los controles están en coreano. En el puerto, pulsa 출항 준비 (Listo). Cuando hay de 6 a 8 jugadores listos en el mismo servidor, el grupo zarpa. ¿Llegaste temprano? Pulsa 신호 연습 para practicar las señales a solas y 연습 끝내기 para volver.</p>
+<div class="actions">
 <a class="action" href="https://www.roblox.com/join/xbkxa">Jugar en Roblox ↗</a>
+<button type="button" id="copy" hidden>Copiar enlace</button>
+<span id="copy-status" role="status"></span>
+</div>
+<input type="text" aria-label="Copiar enlace" id="url" value="https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-es-419.html" readonly hidden>
 </section>
 <footer><a href="lighthouse-en-US.html" lang="en-US" hreflang="en-US">English</a><a href="lighthouse-es-419.html" lang="es-419" hreflang="es-419" aria-current="page">Español</a><a href="lighthouse-pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português</a><a href="lighthouse-ko.html" lang="ko" hreflang="ko">한국어</a></footer>
 </main>
@@ -52,7 +57,27 @@ cover.addEventListener("click", event => {
     }
   });
 });
-player.addEventListener("ended", showCover);
+player.addEventListener("ended", () => {
+  const focused = document.activeElement === player;
+  showCover();
+  if (focused) cover.focus({preventScroll:true});
+});
+const copyButton = document.querySelector("#copy");
+const shareUrl = document.querySelector("#url");
+const statusText = document.querySelector("#copy-status");
+copyButton.hidden = false;
+copyButton.addEventListener("click", async () => {
+  statusText.textContent = "";
+  try {
+    await navigator.clipboard.writeText(shareUrl.value);
+    shareUrl.hidden = true;
+    statusText.textContent = "Enlace copiado";
+  } catch {
+    shareUrl.hidden = false;
+    shareUrl.focus();
+    shareUrl.select();
+  }
+});
 </script>
 </body>
 </html>

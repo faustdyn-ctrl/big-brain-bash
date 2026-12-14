@@ -21,14 +21,19 @@
 <body>
 <main>
 <header><a href="../index.html?lang=en-US">Big Brain Bash</a><a href="../index.html?lang=en-US#airport">Games ↗</a></header>
-<a class="trailer" aria-label="한국어" href="../assets/trailers/Small-Airport-EN-30s.mp4" hidden><img alt="Small Airport" width="1280" height="720" src="../assets/trailers/Small-Airport-EN-title.jpg"><span></span></a>
+<a class="trailer" aria-label="Small Airport · Watch trailer · 30s" href="../assets/trailers/Small-Airport-EN-30s.mp4" hidden><img alt="Small Airport" width="1280" height="720" src="../assets/trailers/Small-Airport-EN-title.jpg"><span></span></a>
 <video controls playsinline preload="none" aria-label="Small Airport" poster="../assets/trailers/Small-Airport-EN-title.jpg" src="../assets/trailers/Small-Airport-EN-30s.mp4"><a href="../assets/trailers/Small-Airport-EN-30s.mp4">Small Airport</a></video>
 <section>
 <small>In playtesting · 00:30</small>
 <h1>Small Airport</h1>
 <p>Sort bags and leave a path for incoming cargo. Win the card duel to reach the final, where you can move only one plane per turn.</p>
 
+<div class="actions">
 <a class="action" href="../assets/small-airport-r30c-four-events.mp4">Watch all four events</a>
+<button type="button" id="copy" hidden>Copy link</button>
+<span id="copy-status" role="status"></span>
+</div>
+<input type="text" aria-label="Copy link" id="url" value="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-en-US.html" readonly hidden>
 </section>
 <footer><a href="airport-en-US.html" lang="en-US" hreflang="en-US" aria-current="page">English</a><a href="airport-es-419.html" lang="es-419" hreflang="es-419">Español</a><a href="airport-pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português</a><a href="airport-ko.html" lang="ko" hreflang="ko">한국어</a></footer>
 </main>
@@ -52,7 +57,27 @@ cover.addEventListener("click", event => {
     }
   });
 });
-player.addEventListener("ended", showCover);
+player.addEventListener("ended", () => {
+  const focused = document.activeElement === player;
+  showCover();
+  if (focused) cover.focus({preventScroll:true});
+});
+const copyButton = document.querySelector("#copy");
+const shareUrl = document.querySelector("#url");
+const statusText = document.querySelector("#copy-status");
+copyButton.hidden = false;
+copyButton.addEventListener("click", async () => {
+  statusText.textContent = "";
+  try {
+    await navigator.clipboard.writeText(shareUrl.value);
+    shareUrl.hidden = true;
+    statusText.textContent = "Link copied";
+  } catch {
+    shareUrl.hidden = false;
+    shareUrl.focus();
+    shareUrl.select();
+  }
+});
 </script>
 </body>
 </html>

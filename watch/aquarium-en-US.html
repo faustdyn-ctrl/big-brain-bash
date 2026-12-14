@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aquarium After Hours · Big Brain Bash</title>
-<meta name="description" content="In playtesting · You and your rival each block a pipe, then face the same waterway. Set two valves to fill the tanks and keep water out of the danger tank.">
+<meta name="description" content="In playtesting · Which pipe will your rival block? Turn two valves to fill both target tanks and keep the danger tank dry.">
 <link rel="canonical" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-en-US.html">
 <meta property="og:url" content="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-en-US.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:title" content="Aquarium After Hours · Big Brain Bash">
-<meta property="og:description" content="In playtesting · You and your rival each block a pipe, then face the same waterway. Set two valves to fill the tanks and keep water out of the danger tank.">
+<meta property="og:description" content="In playtesting · Which pipe will your rival block? Turn two valves to fill both target tanks and keep the danger tank dry.">
 <meta property="og:image" content="https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Aquarium-After-Hours-EN-title.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
@@ -21,14 +21,19 @@
 <body>
 <main>
 <header><a href="../index.html?lang=en-US">Big Brain Bash</a><a href="../index.html?lang=en-US#aquarium">Games ↗</a></header>
-<a class="trailer" aria-label="한국어" href="../assets/trailers/Aquarium-After-Hours-EN-30s.mp4" hidden><img alt="Aquarium After Hours" width="1280" height="720" src="../assets/trailers/Aquarium-After-Hours-EN-title.jpg"><span></span></a>
+<a class="trailer" aria-label="Aquarium After Hours · Watch trailer · 30s" href="../assets/trailers/Aquarium-After-Hours-EN-30s.mp4" hidden><img alt="Aquarium After Hours" width="1280" height="720" src="../assets/trailers/Aquarium-After-Hours-EN-title.jpg"><span></span></a>
 <video controls playsinline preload="none" aria-label="Aquarium After Hours" poster="../assets/trailers/Aquarium-After-Hours-EN-title.jpg" src="../assets/trailers/Aquarium-After-Hours-EN-30s.mp4"><a href="../assets/trailers/Aquarium-After-Hours-EN-30s.mp4">Aquarium After Hours</a></video>
 <section>
 <small>In playtesting · 00:30</small>
 <h1>Aquarium After Hours</h1>
-<p>You and your rival each block a pipe, then face the same waterway. Set two valves to fill the tanks and keep water out of the danger tank.</p>
+<p>Which pipe will your rival block? Turn two valves to fill both target tanks and keep the danger tank dry.</p>
 
+<div class="actions">
 <a class="action" href="../assets/aquarium-valves.html?lang=en">Try the solo puzzle</a>
+<button type="button" id="copy" hidden>Copy link</button>
+<span id="copy-status" role="status"></span>
+</div>
+<input type="text" aria-label="Copy link" id="url" value="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-en-US.html" readonly hidden>
 </section>
 <footer><a href="aquarium-en-US.html" lang="en-US" hreflang="en-US" aria-current="page">English</a><a href="aquarium-es-419.html" lang="es-419" hreflang="es-419">Español</a><a href="aquarium-pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português</a><a href="aquarium-ko.html" lang="ko" hreflang="ko">한국어</a></footer>
 </main>
@@ -52,7 +57,27 @@ cover.addEventListener("click", event => {
     }
   });
 });
-player.addEventListener("ended", showCover);
+player.addEventListener("ended", () => {
+  const focused = document.activeElement === player;
+  showCover();
+  if (focused) cover.focus({preventScroll:true});
+});
+const copyButton = document.querySelector("#copy");
+const shareUrl = document.querySelector("#url");
+const statusText = document.querySelector("#copy-status");
+copyButton.hidden = false;
+copyButton.addEventListener("click", async () => {
+  statusText.textContent = "";
+  try {
+    await navigator.clipboard.writeText(shareUrl.value);
+    shareUrl.hidden = true;
+    statusText.textContent = "Link copied";
+  } catch {
+    shareUrl.hidden = false;
+    shareUrl.focus();
+    shareUrl.select();
+  }
+});
 </script>
 </body>
 </html>

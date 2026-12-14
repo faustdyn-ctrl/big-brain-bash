@@ -6,7 +6,7 @@ header,footer{display:flex;align-items:center;justify-content:space-between;gap:
 header{padding:20px 0;font-weight:800;letter-spacing:-.03em}
 header a:first-child{font-size:1.25rem}
 a{color:inherit;text-underline-offset:4px}
-a:focus-visible,video:focus-visible{outline:3px solid #ffd266;outline-offset:4px}
+a:focus-visible,video:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #d58413;outline-offset:4px}
 [hidden]{display:none!important}
 video,.trailer,.trailer img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#060d13}
 .trailer{position:relative}.trailer img{height:auto}
@@ -19,6 +19,11 @@ h1{font-size:clamp(26px,4vw,40px);line-height:1.13;letter-spacing:-.03em;margin:
 p{max-width:65ch;margin:0 0 16px}
 .action{display:inline-block;font-weight:700;background:#153946;color:white;text-decoration:none;border-radius:5px;padding:13px 18px}
 .action:hover{background:#08636c}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.actions button{background:transparent;color:#153946;font:inherit;font-weight:700;cursor:pointer;border:2px solid;border-radius:5px;padding:11px 16px}
+.actions button:hover{background:#e5efea}
+#copy-status{color:#205769;font-size:1rem}
+#url{width:100%;font:inherit;margin-top:12px;padding:9px;border:1px solid #153946;border-radius:5px}
 footer{justify-content:flex-start;font-size:.95rem;gap:16px;padding-top:14px}
 footer a{min-height:44px;padding:10px 0}
 [aria-current]{color:#ffce70}

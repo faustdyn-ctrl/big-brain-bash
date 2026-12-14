@@ -21,14 +21,19 @@
 <body>
 <main>
 <header><a href="../index.html?lang=pt-BR">Big Brain Bash</a><a href="../index.html?lang=pt-BR#lighthouse">Jogos ↗</a></header>
-<a class="trailer" aria-label="한국어" href="../assets/trailers/The-Last-Lighthouse-PT-BR-30s.mp4" hidden><img alt="O Último Faroleiro" width="1280" height="720" src="../assets/trailers/The-Last-Lighthouse-PT-BR-title.jpg"><span></span></a>
+<a class="trailer" aria-label="O Último Faroleiro · Ver trailer · 30 s" href="../assets/trailers/The-Last-Lighthouse-PT-BR-30s.mp4" hidden><img alt="O Último Faroleiro" width="1280" height="720" src="../assets/trailers/The-Last-Lighthouse-PT-BR-title.jpg"><span></span></a>
 <video controls playsinline preload="none" aria-label="O Último Faroleiro" poster="../assets/trailers/The-Last-Lighthouse-PT-BR-title.jpg" src="../assets/trailers/The-Last-Lighthouse-PT-BR-30s.mp4"><a href="../assets/trailers/The-Last-Lighthouse-PT-BR-30s.mp4">O Último Faroleiro</a></video>
 <section>
 <small>Disponível · 16 anos ou mais · 00:30</small>
 <h1>O Último Faroleiro</h1>
 <p>Memorize as pistas dos navios, divida o combustível e suba o farol. Só um faroleiro vai acender a luz.</p>
 <p>Os controles estão em coreano. No porto, toque em 출항 준비 (Pronto). A viagem começa com 6 a 8 jogadores prontos no mesmo servidor. Chegou cedo? Toque em 신호 연습 para treinar os sinais a sós e em 연습 끝내기 para voltar.</p>
+<div class="actions">
 <a class="action" href="https://www.roblox.com/join/xbkxa">Jogar no Roblox ↗</a>
+<button type="button" id="copy" hidden>Copiar link</button>
+<span id="copy-status" role="status"></span>
+</div>
+<input type="text" aria-label="Copiar link" id="url" value="https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-pt-BR.html" readonly hidden>
 </section>
 <footer><a href="lighthouse-en-US.html" lang="en-US" hreflang="en-US">English</a><a href="lighthouse-es-419.html" lang="es-419" hreflang="es-419">Español</a><a href="lighthouse-pt-BR.html" lang="pt-BR" hreflang="pt-BR" aria-current="page">Português</a><a href="lighthouse-ko.html" lang="ko" hreflang="ko">한국어</a></footer>
 </main>
@@ -52,7 +57,27 @@ cover.addEventListener("click", event => {
     }
   });
 });
-player.addEventListener("ended", showCover);
+player.addEventListener("ended", () => {
+  const focused = document.activeElement === player;
+  showCover();
+  if (focused) cover.focus({preventScroll:true});
+});
+const copyButton = document.querySelector("#copy");
+const shareUrl = document.querySelector("#url");
+const statusText = document.querySelector("#copy-status");
+copyButton.hidden = false;
+copyButton.addEventListener("click", async () => {
+  statusText.textContent = "";
+  try {
+    await navigator.clipboard.writeText(shareUrl.value);
+    shareUrl.hidden = true;
+    statusText.textContent = "Link copiado";
+  } catch {
+    shareUrl.hidden = false;
+    shareUrl.focus();
+    shareUrl.select();
+  }
+});
 </script>
 </body>
 </html>

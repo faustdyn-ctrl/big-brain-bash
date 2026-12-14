@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>문 닫는 수족관 · Big Brain Bash</title>
-<meta name="description" content="로컬 검수 중 · 두 선수가 관을 하나씩 막으면 둘 다 같은 물길을 받습니다. 두 밸브를 돌려 수조를 채우고 위험 격실은 비워 두세요.">
+<meta name="description" content="로컬 검수 중 · 상대가 어느 관을 막을지 예측하세요. 밸브 두 개로 목표 수조 두 곳을 채우고 위험 수조는 비워 둘 수 있을까요?">
 <link rel="canonical" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-ko.html">
 <meta property="og:url" content="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-ko.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="문 닫는 수족관 · Big Brain Bash">
-<meta property="og:description" content="로컬 검수 중 · 두 선수가 관을 하나씩 막으면 둘 다 같은 물길을 받습니다. 두 밸브를 돌려 수조를 채우고 위험 격실은 비워 두세요.">
+<meta property="og:description" content="로컬 검수 중 · 상대가 어느 관을 막을지 예측하세요. 밸브 두 개로 목표 수조 두 곳을 채우고 위험 수조는 비워 둘 수 있을까요?">
 <meta property="og:image" content="https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Aquarium-After-Hours-KR-title.jpg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
@@ -21,14 +21,19 @@
 <body>
 <main>
 <header><a href="../index.html?lang=ko">Big Brain Bash</a><a href="../index.html?lang=ko#aquarium">게임 모음 ↗</a></header>
-<a class="trailer" aria-label="한국어" href="../assets/trailers/Aquarium-After-Hours-KR-30s.mp4" hidden><img alt="문 닫는 수족관" width="1280" height="720" src="../assets/trailers/Aquarium-After-Hours-KR-title.jpg"><span></span></a>
+<a class="trailer" aria-label="문 닫는 수족관 · 예고편 보기 · 30초" href="../assets/trailers/Aquarium-After-Hours-KR-30s.mp4" hidden><img alt="문 닫는 수족관" width="1280" height="720" src="../assets/trailers/Aquarium-After-Hours-KR-title.jpg"><span></span></a>
 <video controls playsinline preload="none" aria-label="문 닫는 수족관" poster="../assets/trailers/Aquarium-After-Hours-KR-title.jpg" src="../assets/trailers/Aquarium-After-Hours-KR-30s.mp4"><a href="../assets/trailers/Aquarium-After-Hours-KR-30s.mp4">문 닫는 수족관</a></video>
 <section>
 <small>로컬 검수 중 · 00:30</small>
 <h1>문 닫는 수족관</h1>
-<p>두 선수가 관을 하나씩 막으면 둘 다 같은 물길을 받습니다. 두 밸브를 돌려 수조를 채우고 위험 격실은 비워 두세요.</p>
+<p>상대가 어느 관을 막을지 예측하세요. 밸브 두 개로 목표 수조 두 곳을 채우고 위험 수조는 비워 둘 수 있을까요?</p>
 
+<div class="actions">
 <a class="action" href="../assets/aquarium-valves.html?lang=ko">혼자 물길 퍼즐 풀기</a>
+<button type="button" id="copy" hidden>링크 복사</button>
+<span id="copy-status" role="status"></span>
+</div>
+<input type="text" aria-label="링크 복사" id="url" value="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-ko.html" readonly hidden>
 </section>
 <footer><a href="aquarium-en-US.html" lang="en-US" hreflang="en-US">English</a><a href="aquarium-es-419.html" lang="es-419" hreflang="es-419">Español</a><a href="aquarium-pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português</a><a href="aquarium-ko.html" lang="ko" hreflang="ko" aria-current="page">한국어</a></footer>
 </main>
@@ -52,7 +57,27 @@ cover.addEventListener("click", event => {
     }
   });
 });
-player.addEventListener("ended", showCover);
+player.addEventListener("ended", () => {
+  const focused = document.activeElement === player;
+  showCover();
+  if (focused) cover.focus({preventScroll:true});
+});
+const copyButton = document.querySelector("#copy");
+const shareUrl = document.querySelector("#url");
+const statusText = document.querySelector("#copy-status");
+copyButton.hidden = false;
+copyButton.addEventListener("click", async () => {
+  statusText.textContent = "";
+  try {
+    await navigator.clipboard.writeText(shareUrl.value);
+    shareUrl.hidden = true;
+    statusText.textContent = "링크를 복사했습니다";
+  } catch {
+    shareUrl.hidden = false;
+    shareUrl.focus();
+    shareUrl.select();
+  }
+});
 </script>
 </body>
 </html>

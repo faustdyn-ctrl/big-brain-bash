@@ -26,6 +26,7 @@ img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover }
 .games article { border-top: 3px solid #89c9bf; background: #1a303a }
 a { display: inline-block; padding: 8px 0; color: #b9ece1; text-underline-offset: 4px; font-weight: bold }
 .feature a { color: #172531 }
+.permalink { min-height: 44px }
 .cinema { position:relative; background:#07151d; aspect-ratio:16/9; overflow:hidden; min-width:0 }
 .cinema picture,.cinema video { display:block; width:100%; height:100% }
 .cinema video { position:absolute; inset:0; object-fit:contain }
@@ -82,7 +83,7 @@ a:focus-visible { outline: 3px solid #e79923; outline-offset: 3px }
       <div class="copy">
         <span class="stage">로컬 검수 중</span>
         <h2>문 닫는 수족관</h2>
-        <p>두 선수가 관을 하나씩 막으면 둘 다 같은 물길을 받습니다. 두 밸브를 돌려 수조를 채우고 위험 격실은 비워 두세요.</p>
+        <p>상대가 어느 관을 막을지 예측하세요. 밸브 두 개로 목표 수조 두 곳을 채우고 위험 수조는 비워 둘 수 있을까요?</p>
         <a href="assets/aquarium-valves.html">혼자 물길 퍼즐 풀기</a>
         <div><a id="aquarium-video" href="assets/aquarium-play.mp4">수조와 밸브 조작 보기 · 12초</a></div>
       </div>
@@ -104,8 +105,17 @@ const trailerLanguages = {
   ko: ['KR','예고편 보기 · 30초'], en: ['EN','Watch trailer · 30s'],
   'pt-BR': ['PT-BR','Ver trailer · 30 s'], es: ['ES-419','Ver tráiler · 30 s']
 };
+const shareLabels = {
+  ko: ['ko','예고편 공유 페이지'], en: ['en-US','Share this trailer'],
+  'pt-BR': ['pt-BR','Compartilhar trailer'], es: ['es-419','Compartir tráiler']
+};
 const trailers = ['The-Last-Lighthouse','Small-Airport','Aquarium-After-Hours'].map((title,i) => {
   const card = cards[i];
+  const share = document.createElement('a');
+  share.className = 'permalink';
+  const shareRow = document.createElement('div');
+  shareRow.append(share);
+  card.querySelector('.copy').append(shareRow);
   const frame = document.createElement('div');
   frame.className = 'cinema';
   const art = card.firstElementChild;
@@ -142,8 +152,14 @@ const trailers = ['The-Last-Lighthouse','Small-Airport','Aquarium-After-Hours'].
     });
   });
   video.addEventListener('error', () => { if (video.hasAttribute('src')) reset(); });
+  video.addEventListener('ended', reset);
   return {video, reset, localize(lang) {
     reset();
+    const [region,shareLabel] = shareLabels[lang];
+    share.href = 'watch/' + card.id + '-' + region + '.html';
+    share.hreflang = region;
+    share.textContent = shareLabel + ' ↗';
+    share.setAttribute('aria-label', card.querySelector('h2').textContent + ' · ' + shareLabel);
     const [suffix,label] = trailerLanguages[lang];
     watch.href = 'assets/trailers/' + title + '-' + suffix + '-30s.mp4';
     watch.hreflang = lang === 'es' ? 'es-419' : lang;
@@ -165,21 +181,21 @@ const translations = {
     games: [
       ['Live · Ages 16+', 'The Last Lighthouse', 'Remember the clues from passing ships, ration your fuel and climb the lighthouse. Only one keeper gets to light the beacon.', 'Play on Roblox ↗', 'The Last Lighthouse game artwork'],
       ['In playtesting', 'Small Airport', 'Sort bags and leave a path for incoming cargo. Win the card duel to reach the final, where you can move only one plane per turn.', 'Watch all four events', 'Two planes on the airport taxiway'],
-      ['In playtesting', 'Aquarium After Hours', 'You and your rival each block a pipe, then face the same waterway. Set two valves to fill the tanks and keep water out of the danger tank.', 'Try the solo puzzle', 'Aquarium control room showing the target and actual water levels']
+      ['In playtesting', 'Aquarium After Hours', 'Which pipe will your rival block? Turn two valves to fill both target tanks and keep the danger tank dry.', 'Try the solo puzzle', 'Aquarium control room showing the target and actual water levels']
     ]},
   'pt-BR': {
     language: 'Idioma', title: 'Jogos', ready: 'Os controles estão em coreano. No porto, toque em 출항 준비 (Pronto). A viagem começa com 6 a 8 jogadores prontos no mesmo servidor. Chegou cedo? Toque em 신호 연습 para treinar os sinais a sós e em 연습 끝내기 para voltar.',
     games: [
       ['Disponível · 16 anos ou mais', 'O Último Faroleiro', 'Memorize as pistas dos navios, divida o combustível e suba o farol. Só um faroleiro vai acender a luz.', 'Jogar no Roblox ↗', 'Arte do jogo do último faroleiro'],
       ['Em teste', 'Pequeno Aeroporto', 'Separe as malas e deixe passagem para a carga. Vença o duelo de cartas para chegar à final, em que só um avião pode se mover por turno.', 'Ver as quatro provas', 'Dois aviões na pista de táxi'],
-      ['Em teste', 'Aquário Após o Fechamento', 'Você e seu rival bloqueiam um cano cada e recebem o mesmo circuito. Ajuste duas válvulas para encher os tanques sem mandar água ao tanque de perigo.', 'Experimentar o desafio solo', 'Sala de controle com a meta e a quantidade de água em cada tanque']
+      ['Em teste', 'Aquário Após o Fechamento', 'Qual cano seu rival vai bloquear? Ajuste duas válvulas para encher os dois tanques até a marca e deixar o tanque de perigo vazio.', 'Experimentar o desafio solo', 'Sala de controle com a meta e a quantidade de água em cada tanque']
     ]},
   es: {
     language: 'Idioma', title: 'Juegos', ready: 'Los controles están en coreano. En el puerto, pulsa 출항 준비 (Listo). Cuando hay de 6 a 8 jugadores listos en el mismo servidor, el grupo zarpa. ¿Llegaste temprano? Pulsa 신호 연습 para practicar las señales a solas y 연습 끝내기 para volver.',
     games: [
       ['Disponible · A partir de 16 años', 'El último farero', 'Recuerda las pistas de los barcos, reparte el combustible y sube al faro. Solo un farero encenderá la luz.', 'Jugar en Roblox ↗', 'Ilustración del juego del último farero'],
       ['En pruebas', 'Pequeño aeropuerto', 'Clasifica maletas y deja paso a la carga. Gana el duelo de cartas para llegar a la final, donde solo puedes mover un avión por turno.', 'Ver las cuatro pruebas', 'Dos aviones en la calle de rodaje'],
-      ['En pruebas', 'Acuario tras el cierre', 'Tu rival y tú bloquean un tubo cada uno y reciben el mismo circuito. Ajusta dos válvulas para llenar los tanques sin enviar agua al de peligro.', 'Probar el reto individual', 'Sala de control con las metas y el agua que llegó a cada tanque']
+      ['En pruebas', 'Acuario tras el cierre', '¿Qué tubo bloqueará tu rival? Ajusta dos válvulas para llenar ambos tanques hasta la marca y dejar vacío el tanque de peligro.', 'Probar el reto individual', 'Sala de control con las metas y el agua que llegó a cada tanque']
     ]}
 };
 function languageFor(locale) {
