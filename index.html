@@ -275,5 +275,39 @@ select.addEventListener('change', () => {
   url.searchParams.set('lang', lang);
   history.replaceState(history.state, '', url);
 });
+// BEGIN campaign Shorts links
+const shortsRegions = {"en": "en-US", "es": "es-419", "es-419": "es-419", "pt-BR": "pt-BR", "ko": "ko"};
+const shortsLabels = {"en-US": "Watch on YouTube Shorts", "es-419": "Ver en YouTube Shorts", "pt-BR": "Assistir no YouTube Shorts", "ko": "YouTube Shorts에서 보기"};
+const pendingShorts = new Set(["aquarium-es-419", "aquarium-pt-BR"]);
+const shortsGames = cards.map(card => card.id || card.querySelector('h2').id.replace(/-title$/, ''));
+const shortsLinks = cards.map(card => {
+  const row = document.createElement('div');
+  const link = document.createElement('a');
+  link.className = 'shorts-link';
+  link.style.display = 'inline-flex';
+  link.style.alignItems = 'center';
+  link.style.minHeight = '44px';
+  row.append(link);
+  card.querySelector('.copy').append(row);
+  return link;
+});
+function localizeShortsLinks() {
+  const region = shortsRegions[select.value];
+  shortsLinks.forEach((link, index) => {
+    link.parentElement.hidden = pendingShorts.has(shortsGames[index] + '-' + region);
+    if (link.parentElement.hidden) {
+      link.removeAttribute('href');
+      link.removeAttribute('hreflang');
+      link.textContent = '';
+      return;
+    }
+    link.href = 'watch/' + shortsGames[index] + '-' + region + '.html#youtube-shorts';
+    link.hreflang = region;
+    link.textContent = shortsLabels[region];
+  });
+}
+localizeShortsLinks();
+select.addEventListener('change', localizeShortsLinks);
+// END campaign Shorts links
 </script>
 </html>

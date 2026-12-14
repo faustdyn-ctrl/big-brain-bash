@@ -20,6 +20,7 @@ p{max-width:65ch;margin:0 0 16px}
 .action{display:inline-block;font-weight:700;background:#153946;color:white;text-decoration:none;border-radius:5px;padding:13px 18px}
 .action:hover{background:#08636c}
 .actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.actions .shorts-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
 .actions button{background:transparent;color:#153946;font:inherit;font-weight:700;cursor:pointer;border:2px solid;border-radius:5px;padding:11px 16px}
 .actions button:hover{background:#e5efea}
 #copy-status{color:#205769;font-size:1rem}
