@@ -58,7 +58,7 @@ a:focus-visible { outline: 3px solid #e79923; outline-offset: 3px }
       <span class="stage">공개 · 16세 이상</span>
       <h2>마지막 등대지기</h2>
       <p>배의 단서를 기억하고 연료를 나눠 쓰며 등대를 오르세요. 마지막에 불을 밝힐 사람은 한 명입니다.</p>
-      <p>항구에서 <strong>출항 준비</strong>를 누르세요. 같은 서버에서 6~8명이 준비하면 출항합니다. 먼저 도착했다면 <strong>신호 연습</strong>으로 퍼즐을 풀어 보세요. <strong>연습 끝내기</strong>를 누르면 항구로 돌아옵니다.</p>
+      <p>항구에서 <strong>출항 준비</strong>를 누르세요. 같은 서버에서 6~8명이 준비하면 출항합니다. 혼자 먼저 도착했다면 <strong>혼자 연습</strong>으로 신호 퍼즐을 풀고 <strong>항구로 돌아가기</strong>를 누르세요.</p>
       <a class="play" href="https://www.roblox.com/join/xbkxa">Roblox에서 플레이 ↗</a>
       <div><a id="lighthouse-video" href="assets/lighthouse-playtest.mp4">등대지기 플레이 영상 · 12초</a></div>
       <div id="harbor-event" hidden>
@@ -179,21 +179,21 @@ const trailers = ['The-Last-Lighthouse','Small-Airport','Aquarium-After-Hours'].
 });
 const translations = {
   en: {
-    language: 'Language', title: 'Games', ready: 'The controls are in Korean. Select 출항 준비 (Ready) at the harbor. A crew of 6–8 can sail together on one server. Arrived early? Try 신호 연습 (signal practice) on your own, then select 연습 끝내기 to return.',
+    language: 'Language', title: 'Games', ready: 'At the harbor, select “Ready”. The voyage starts when 6 to 8 players on the same server are ready. If you’re the first to arrive, choose “Practice” to try the signal puzzle, then “Back to port” to return.',
     games: [
       ['Live · Ages 16+', 'The Last Lighthouse', 'Remember the clues from passing ships, ration your fuel and climb the lighthouse. Only one keeper gets to light the beacon.', 'Play on Roblox ↗', 'The Last Lighthouse game artwork'],
       ['Live · Ages 16+', 'Small Airport', 'Sort bags and leave a path for incoming cargo. Win the card duel to reach the final, where you can move only one plane per turn.', 'Play on Roblox ↗', 'Two planes on the airport taxiway'],
       ['Live · Ages 16+', 'Aquarium After Hours', 'Which pipe will your rival block? Turn two valves to fill both target tanks and keep the danger tank dry.', 'Play on Roblox ↗', 'Aquarium control room showing the target and actual water levels']
     ]},
   'pt-BR': {
-    language: 'Idioma', title: 'Jogos', ready: 'Os controles estão em coreano. No porto, toque em 출항 준비 (Pronto). A viagem começa com 6 a 8 jogadores prontos no mesmo servidor. Chegou cedo? Toque em 신호 연습 para treinar os sinais a sós e em 연습 끝내기 para voltar.',
+    language: 'Idioma', title: 'Jogos', ready: 'No porto, toque em “Pronto”. A viagem começa quando 6 a 8 jogadores do mesmo servidor estiverem prontos. Chegou primeiro? Toque em “Treinar só” para praticar os sinais. Quando terminar, selecione “Voltar ao porto”.',
     games: [
       ['Disponível · 16 anos ou mais', 'O Último Faroleiro', 'Memorize as pistas dos navios, divida o combustível e suba o farol. Só um faroleiro vai acender a luz.', 'Jogar no Roblox ↗', 'Arte do jogo do último faroleiro'],
       ['Disponível · 16 anos ou mais', 'Pequeno Aeroporto', 'Separe as malas e deixe passagem para a carga. Vença o duelo de cartas para chegar à final, em que só um avião pode se mover por turno.', 'Jogar no Roblox ↗', 'Dois aviões na pista de táxi'],
       ['Disponível · 16 anos ou mais', 'Aquário Após o Fechamento', 'Qual cano seu rival vai bloquear? Ajuste duas válvulas para encher os dois tanques até a marca e deixar o tanque de perigo vazio.', 'Jogar no Roblox ↗', 'Sala de controle com a meta e a quantidade de água em cada tanque']
     ]},
   es: {
-    language: 'Idioma', title: 'Juegos', ready: 'Los controles están en coreano. En el puerto, pulsa 출항 준비 (Listo). Cuando hay de 6 a 8 jugadores listos en el mismo servidor, el grupo zarpa. ¿Llegaste temprano? Pulsa 신호 연습 para practicar las señales a solas y 연습 끝내기 para volver.',
+    language: 'Idioma', title: 'Juegos', ready: 'En el puerto, pulsa «Listo». La travesía empieza cuando hay entre 6 y 8 jugadores listos en el mismo servidor. Si llegas primero, elige «Practicar» para probar el reto de las señales y luego «Volver al puerto».',
     games: [
       ['Disponible · A partir de 16 años', 'El último farero', 'Recuerda las pistas de los barcos, reparte el combustible y sube al faro. Solo un farero encenderá la luz.', 'Jugar en Roblox ↗', 'Ilustración del juego del último farero'],
       ['Disponible · A partir de 16 años', 'Pequeño aeropuerto', 'Clasifica maletas y deja paso a la carga. Gana el duelo de cartas para llegar a la final, donde solo puedes mover un avión por turno.', 'Jugar en Roblox ↗', 'Dos aviones en la calle de rodaje'],
