@@ -35,6 +35,11 @@
 <span id="copy-status" role="status"></span>
 </div>
 <input type="text" aria-label="Copy link" id="url" value="https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-en-US.html" readonly hidden>
+<fieldset class="quiz" hidden>
+<legend>Pause at 0:06. What shape was on the middle boat’s flag?</legend>
+<div class="quiz-options"><button type="button" data-result="retry" data-feedback="Try another answer.">Diamond</button><button type="button" data-result="correct" data-feedback="Correct! A star. Watch the reveal at 7.5 seconds.">Star</button><button type="button" data-result="retry" data-feedback="Try another answer.">Circle</button></div>
+<p class="quiz-status" role="status" aria-atomic="true"></p>
+</fieldset>
 </section>
 <footer><a href="lighthouse-en-US.html" lang="en-US" hreflang="en-US" aria-current="page">English</a><a href="lighthouse-es-419.html" lang="es-419" hreflang="es-419">Español</a><a href="lighthouse-pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português</a><a href="lighthouse-ko.html" lang="ko" hreflang="ko">한국어</a></footer>
 </main>
@@ -78,6 +83,16 @@ copyButton.addEventListener("click", async () => {
     shareUrl.focus();
     shareUrl.select();
   }
+});
+const quiz = document.querySelector(".quiz");
+const quizStatus = quiz.querySelector(".quiz-status");
+quiz.hidden = false;
+quiz.addEventListener("click", event => {
+  const answer = event.target.closest("button[data-result]");
+  if (!answer) return;
+  quiz.querySelector("[data-selected]")?.removeAttribute("data-selected");
+  answer.dataset.selected = answer.dataset.result;
+  quizStatus.replaceChildren(answer.dataset.feedback);
 });
 </script>
 </body>

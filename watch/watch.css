@@ -25,6 +25,15 @@ p{max-width:65ch;margin:0 0 16px}
 .actions button:hover{background:#e5efea}
 #copy-status{color:#205769;font-size:1rem}
 #url{width:100%;font:inherit;margin-top:12px;padding:9px;border:1px solid #153946;border-radius:5px}
+.quiz{min-width:0;margin:20px 0 0;padding:8px 12px 12px;border:1px solid #688080;border-radius:5px}
+.quiz legend{max-width:100%;padding:0 6px;color:#153946;font-weight:750}
+.quiz-options{display:flex;flex-wrap:wrap;gap:8px}
+.quiz-options button{flex:1 1 auto;min-width:44px;min-height:44px;padding:7px 12px;border:2px solid #153946;border-radius:5px;background:#fffaf0;color:#153946;font:inherit;font-weight:700;cursor:pointer}
+.quiz-options button:hover{background:#e5efea}
+.quiz-options button[data-selected="correct"]{background:#153946;color:#fff}
+.quiz-options button[data-selected="retry"]{border-style:dashed}
+.quiz-status{color:#153946;margin:8px 0 0;font-size:1rem}
+.quiz-status:empty{margin:0}
 footer{justify-content:flex-start;font-size:.95rem;gap:16px;padding-top:14px}
 footer a{min-height:44px;padding:10px 0}
 [aria-current]{color:#ffce70}

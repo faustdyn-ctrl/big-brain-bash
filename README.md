@@ -4,7 +4,9 @@
 
 All three games are live on Roblox for ages 16+.
 
-### 30-second trailers
+### Three trailers, three puzzles
+
+Watch each 30-second trailer, then choose an answer below it. Can you remember the flag, find the missing bag and pick the safe route on your first try? Share a challenge with friends using **Copy link**.
 
 | Game | English | Español | Português | 한국어 |
 | --- | --- | --- | --- | --- |

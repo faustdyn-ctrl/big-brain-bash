@@ -35,6 +35,11 @@
 <span id="copy-status" role="status"></span>
 </div>
 <input type="text" aria-label="링크 복사" id="url" value="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-ko.html" readonly hidden>
+<fieldset class="quiz" hidden>
+<legend>8 + ? + 1 = 13. 비행기에 실을 마지막 가방은 몇 번인가요?</legend>
+<div class="quiz-options"><button type="button" data-result="correct" data-feedback="정답입니다! 4번 가방입니다. 8 + 4 + 1 = 13.">4번 가방</button><button type="button" data-result="retry" data-feedback="다른 답을 골라 보세요.">3번 가방</button><button type="button" data-result="retry" data-feedback="다른 답을 골라 보세요.">5번 가방</button></div>
+<p class="quiz-status" role="status" aria-atomic="true"></p>
+</fieldset>
 </section>
 <footer><a href="airport-en-US.html" lang="en-US" hreflang="en-US">English</a><a href="airport-es-419.html" lang="es-419" hreflang="es-419">Español</a><a href="airport-pt-BR.html" lang="pt-BR" hreflang="pt-BR">Português</a><a href="airport-ko.html" lang="ko" hreflang="ko" aria-current="page">한국어</a></footer>
 </main>
@@ -78,6 +83,16 @@ copyButton.addEventListener("click", async () => {
     shareUrl.focus();
     shareUrl.select();
   }
+});
+const quiz = document.querySelector(".quiz");
+const quizStatus = quiz.querySelector(".quiz-status");
+quiz.hidden = false;
+quiz.addEventListener("click", event => {
+  const answer = event.target.closest("button[data-result]");
+  if (!answer) return;
+  quiz.querySelector("[data-selected]")?.removeAttribute("data-selected");
+  answer.dataset.selected = answer.dataset.result;
+  quizStatus.replaceChildren(answer.dataset.feedback);
 });
 </script>
 </body>
