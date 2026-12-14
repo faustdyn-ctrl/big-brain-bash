@@ -313,5 +313,53 @@ function localizeShortsLinks() {
 localizeShortsLinks();
 select.addEventListener('change', localizeShortsLinks);
 // END campaign Shorts links
+// BEGIN campaign weekend events
+{
+  const events = [{"game": "lighthouse", "start": "2026-12-19T21:00:00Z", "end": "2026-12-19T21:45:00Z", "url": "https://www.roblox.com/events/2077559571334955627", "calendar": "assets/weekend-lighthouse.ics"}, {"game": "airport", "start": "2026-12-19T21:45:00Z", "end": "2026-12-19T22:30:00Z", "url": "https://www.roblox.com/events/8279861232910074541", "calendar": "assets/weekend-airport.ics"}, {"game": "aquarium", "start": "2026-12-19T22:30:00Z", "end": "2026-12-19T23:15:00Z", "url": "https://www.roblox.com/events/6745191696321086059", "calendar": "assets/weekend-aquarium.ics"}];
+  const labels = {"en": ["Public lobby details", "Public lobby in progress", "Add to calendar"], "ko": ["공개 로비 일정", "공개 로비 진행 중", "달력에 저장"], "es-419": ["Detalles de la sala pública", "Sala pública en curso", "Agregar al calendario"], "pt-BR": ["Detalhes da sala pública", "Sala pública em andamento", "Adicionar ao calendário"]};
+  const regions = {es: 'es-419', 'es-419': 'es-419', en: 'en', ko: 'ko', 'pt-BR': 'pt-BR'};
+  const schedules = events.map(event => {
+    const card = cards.find(card => (card.id || card.querySelector('h2').id.replace(/-title$/, '')) === event.game);
+    const row = document.createElement('div');
+    row.className = 'weekend-event';
+    row.hidden = true;
+    const link = document.createElement('a');
+    link.href = event.url;
+    const time = document.createElement('time');
+    time.dateTime = event.start;
+    const calendar = document.createElement('a');
+    calendar.href = event.calendar;
+    calendar.download = '';
+    row.append(link, document.createElement('br'), time, ' ', calendar);
+    card.querySelector('.copy').append(row);
+    return {row, link, time, calendar, start: new Date(event.start), end: new Date(event.end)};
+  });
+  let timer;
+  function updateWeekendEvents() {
+    clearTimeout(timer);
+    const now = Date.now();
+    const lang = regions[select.value];
+    const [upcoming, live, saveCalendar] = labels[lang];
+    const localTime = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : lang, {
+      month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+    });
+    let next = Infinity;
+    for (const {row, link, time, calendar, start, end} of schedules) {
+      row.hidden = now >= end;
+      if (row.hidden) continue;
+      const started = now >= start;
+      link.textContent = (started ? live : upcoming) + ' ↗';
+      time.textContent = localTime.formatRange(start, end);
+      calendar.textContent = saveCalendar;
+      next = Math.min(next, started ? end : start);
+    }
+    if (Number.isFinite(next)) timer = setTimeout(updateWeekendEvents, Math.min(next - now, 2147483647));
+  }
+  updateWeekendEvents();
+  select.addEventListener('change', updateWeekendEvents);
+  window.addEventListener('pageshow', updateWeekendEvents);
+  document.addEventListener('visibilitychange', updateWeekendEvents);
+}
+// END campaign weekend events
 </script>
 </html>
