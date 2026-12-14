@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://faustdyn-ctrl.github.io/big-brain-bash/</loc>
   </url>
@@ -9,6 +9,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-en-US.html" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-pt-BR.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-es-419.html" />
+    <video:video>
+      <video:thumbnail_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/The-Last-Lighthouse-KR-title.jpg</video:thumbnail_loc>
+      <video:title>마지막 등대지기 · Big Brain Bash</video:title>
+      <video:description>공개 · 16세 이상 · 배의 단서를 기억하고 연료를 나눠 쓰며 등대를 오르세요. 마지막에 불을 밝힐 사람은 한 명입니다.</video:description>
+      <video:content_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/The-Last-Lighthouse-KR-30s.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14T05:41:55Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-en-US.html</loc>
@@ -16,6 +24,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-en-US.html" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-pt-BR.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-es-419.html" />
+    <video:video>
+      <video:thumbnail_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/The-Last-Lighthouse-EN-title.jpg</video:thumbnail_loc>
+      <video:title>The Last Lighthouse · Big Brain Bash</video:title>
+      <video:description>Live · Ages 16+ · Remember the clues from passing ships, ration your fuel and climb the lighthouse. Only one keeper gets to light the beacon.</video:description>
+      <video:content_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/The-Last-Lighthouse-EN-30s.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14T05:41:55Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-pt-BR.html</loc>
@@ -23,6 +39,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-en-US.html" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-pt-BR.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-es-419.html" />
+    <video:video>
+      <video:thumbnail_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/The-Last-Lighthouse-PT-BR-title.jpg</video:thumbnail_loc>
+      <video:title>O Último Faroleiro · Big Brain Bash</video:title>
+      <video:description>Disponível · 16 anos ou mais · Memorize as pistas dos navios, divida o combustível e suba o farol. Só um faroleiro vai acender a luz.</video:description>
+      <video:content_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/The-Last-Lighthouse-PT-BR-30s.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14T05:41:55Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-es-419.html</loc>
@@ -30,6 +54,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-en-US.html" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-pt-BR.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/lighthouse-es-419.html" />
+    <video:video>
+      <video:thumbnail_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/The-Last-Lighthouse-ES-419-title.jpg</video:thumbnail_loc>
+      <video:title>El último farero · Big Brain Bash</video:title>
+      <video:description>Disponible · A partir de 16 años · Recuerda las pistas de los barcos, reparte el combustible y sube al faro. Solo un farero encenderá la luz.</video:description>
+      <video:content_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/The-Last-Lighthouse-ES-419-30s.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14T05:41:55Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-ko.html</loc>
@@ -37,6 +69,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-en-US.html" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-pt-BR.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-es-419.html" />
+    <video:video>
+      <video:thumbnail_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Small-Airport-KR-title.jpg</video:thumbnail_loc>
+      <video:title>작은 공항 · Big Brain Bash</video:title>
+      <video:description>공개 · 16세 이상 · 가방을 분류하고 화물이 지나갈 길을 남겨 두세요. 카드 대결을 통과하면, 한 턴에 한 대씩 비행기를 움직이는 결승이 기다립니다.</video:description>
+      <video:content_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Small-Airport-KR-30s.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14T05:41:55Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-en-US.html</loc>
@@ -44,6 +84,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-en-US.html" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-pt-BR.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-es-419.html" />
+    <video:video>
+      <video:thumbnail_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Small-Airport-EN-title.jpg</video:thumbnail_loc>
+      <video:title>Small Airport · Big Brain Bash</video:title>
+      <video:description>Live · Ages 16+ · Sort bags and leave a path for incoming cargo. Win the card duel to reach the final, where you can move only one plane per turn.</video:description>
+      <video:content_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Small-Airport-EN-30s.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14T05:41:55Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-pt-BR.html</loc>
@@ -51,6 +99,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-en-US.html" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-pt-BR.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-es-419.html" />
+    <video:video>
+      <video:thumbnail_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Small-Airport-PT-BR-title.jpg</video:thumbnail_loc>
+      <video:title>Pequeno Aeroporto · Big Brain Bash</video:title>
+      <video:description>Disponível · 16 anos ou mais · Separe as malas e deixe passagem para a carga. Vença o duelo de cartas para chegar à final, em que só um avião pode se mover por turno.</video:description>
+      <video:content_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Small-Airport-PT-BR-30s.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14T05:41:55Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-es-419.html</loc>
@@ -58,6 +114,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-en-US.html" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-pt-BR.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/airport-es-419.html" />
+    <video:video>
+      <video:thumbnail_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Small-Airport-ES-419-title.jpg</video:thumbnail_loc>
+      <video:title>Pequeño aeropuerto · Big Brain Bash</video:title>
+      <video:description>Disponible · A partir de 16 años · Clasifica maletas y deja paso a la carga. Gana el duelo de cartas para llegar a la final, donde solo puedes mover un avión por turno.</video:description>
+      <video:content_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Small-Airport-ES-419-30s.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14T05:41:55Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-ko.html</loc>
@@ -65,6 +129,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-en-US.html" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-pt-BR.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-es-419.html" />
+    <video:video>
+      <video:thumbnail_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Aquarium-After-Hours-KR-title.jpg</video:thumbnail_loc>
+      <video:title>문 닫는 수족관 · Big Brain Bash</video:title>
+      <video:description>공개 · 16세 이상 · 상대가 어느 관을 막을지 예측하세요. 밸브 두 개로 목표 수조 두 곳을 채우고 위험 수조는 비워 둘 수 있을까요?</video:description>
+      <video:content_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Aquarium-After-Hours-KR-30s.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14T05:41:55Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-en-US.html</loc>
@@ -72,6 +144,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-en-US.html" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-pt-BR.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-es-419.html" />
+    <video:video>
+      <video:thumbnail_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Aquarium-After-Hours-EN-title.jpg</video:thumbnail_loc>
+      <video:title>Aquarium After Hours · Big Brain Bash</video:title>
+      <video:description>Live · Ages 16+ · Which pipe will your rival block? Turn two valves to fill both target tanks and keep the danger tank dry.</video:description>
+      <video:content_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Aquarium-After-Hours-EN-30s.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14T05:41:55Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-pt-BR.html</loc>
@@ -79,6 +159,14 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-en-US.html" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-pt-BR.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-es-419.html" />
+    <video:video>
+      <video:thumbnail_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Aquarium-After-Hours-PT-BR-title.jpg</video:thumbnail_loc>
+      <video:title>Aquário Após o Fechamento · Big Brain Bash</video:title>
+      <video:description>Disponível · 16 anos ou mais · Qual cano seu rival vai bloquear? Ajuste duas válvulas para encher os dois tanques até a marca e deixar o tanque de perigo vazio.</video:description>
+      <video:content_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Aquarium-After-Hours-PT-BR-30s.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14T05:41:55Z</video:publication_date>
+    </video:video>
   </url>
   <url>
     <loc>https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-es-419.html</loc>
@@ -86,5 +174,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-en-US.html" />
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-pt-BR.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://faustdyn-ctrl.github.io/big-brain-bash/watch/aquarium-es-419.html" />
+    <video:video>
+      <video:thumbnail_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Aquarium-After-Hours-ES-419-title.jpg</video:thumbnail_loc>
+      <video:title>Acuario tras el cierre · Big Brain Bash</video:title>
+      <video:description>Disponible · A partir de 16 años · ¿Qué tubo bloqueará tu rival? Ajusta dos válvulas para llenar ambos tanques hasta la marca y dejar vacío el tanque de peligro.</video:description>
+      <video:content_loc>https://faustdyn-ctrl.github.io/big-brain-bash/assets/trailers/Aquarium-After-Hours-ES-419-30s.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-12-14T05:41:55Z</video:publication_date>
+    </video:video>
   </url>
 </urlset>
