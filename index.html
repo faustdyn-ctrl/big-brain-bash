@@ -26,7 +26,7 @@ img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover }
 .games article { border-top: 3px solid #89c9bf; background: #1a303a }
 a { display: inline-block; padding: 8px 0; color: #b9ece1; text-underline-offset: 4px; font-weight: bold }
 .feature a { color: #172531 }
-.permalink { min-height: 44px }
+.permalink, .play { min-height: 44px }
 .cinema { position:relative; background:#07151d; aspect-ratio:16/9; overflow:hidden; min-width:0 }
 .cinema picture,.cinema video { display:block; width:100%; height:100% }
 .cinema video { position:absolute; inset:0; object-fit:contain }
@@ -59,7 +59,7 @@ a:focus-visible { outline: 3px solid #e79923; outline-offset: 3px }
       <h2>마지막 등대지기</h2>
       <p>배의 단서를 기억하고 연료를 나눠 쓰며 등대를 오르세요. 마지막에 불을 밝힐 사람은 한 명입니다.</p>
       <p>항구에서 <strong>출항 준비</strong>를 누르세요. 같은 서버에서 6~8명이 준비하면 출항합니다. 먼저 도착했다면 <strong>신호 연습</strong>으로 퍼즐을 풀어 보세요. <strong>연습 끝내기</strong>를 누르면 항구로 돌아옵니다.</p>
-      <a href="https://www.roblox.com/join/xbkxa">Roblox에서 플레이 ↗</a>
+      <a class="play" href="https://www.roblox.com/join/xbkxa">Roblox에서 플레이 ↗</a>
       <div><a id="lighthouse-video" href="assets/lighthouse-playtest.mp4">등대지기 플레이 영상 · 12초</a></div>
       <div id="harbor-event" hidden>
         <a href="https://www.roblox.com/events/4176408993815724682"></a>
@@ -72,19 +72,21 @@ a:focus-visible { outline: 3px solid #e79923; outline-offset: 3px }
     <article id="airport">
       <picture><source type="image/webp" srcset="assets/thumbnail.webp"><img src="assets/thumbnail.png" alt="작은 공항의 두 비행기" loading="lazy"></picture>
       <div class="copy">
-        <span class="stage">로컬 검수 중</span>
+        <span class="stage">공개 · 16세 이상</span>
         <h2>작은 공항</h2>
         <p>가방을 분류하고 화물이 지나갈 길을 남겨 두세요. 카드 대결을 통과하면, 한 턴에 한 대씩 비행기를 움직이는 결승이 기다립니다.</p>
-        <a href="assets/small-airport-r30c-four-events.mp4">네 종목 플레이 영상 보기</a>
+        <a class="play" href="https://www.roblox.com/games/117910640782747">Roblox에서 플레이 ↗</a>
+        <div><a id="airport-video" href="assets/small-airport-r30c-four-events.mp4">네 종목 플레이 영상 보기</a></div>
       </div>
     </article>
     <article id="aquarium">
       <img src="assets/aquarium-tank-delivery.jpg" alt="세 수조 위에 목표량과 도착량이 표시된 수족관 정비실" loading="lazy">
       <div class="copy">
-        <span class="stage">로컬 검수 중</span>
+        <span class="stage">공개 · 16세 이상</span>
         <h2>문 닫는 수족관</h2>
         <p>상대가 어느 관을 막을지 예측하세요. 밸브 두 개로 목표 수조 두 곳을 채우고 위험 수조는 비워 둘 수 있을까요?</p>
-        <a href="assets/aquarium-valves.html">혼자 물길 퍼즐 풀기</a>
+        <a class="play" href="https://www.roblox.com/games/117541000005212">Roblox에서 플레이 ↗</a>
+        <div><a id="aquarium-puzzle" href="assets/aquarium-valves.html">혼자 물길 퍼즐 풀기</a></div>
         <div><a id="aquarium-video" href="assets/aquarium-play.mp4">수조와 밸브 조작 보기 · 12초</a></div>
       </div>
     </article>
@@ -94,7 +96,7 @@ a:focus-visible { outline: 3px solid #e79923; outline-offset: 3px }
 const picker = document.querySelector('#language-picker');
 const select = document.querySelector('#language');
 const cards = Array.from(document.querySelectorAll('main article'));
-const fields = ['.stage', 'h2', 'p', 'a'];
+const fields = ['.stage', 'h2', 'p', '.play'];
 const original = cards.map(card => ({
   words: fields.map(selector => card.querySelector(selector).textContent),
   alt: card.querySelector('img').alt
@@ -180,22 +182,22 @@ const translations = {
     language: 'Language', title: 'Games', ready: 'The controls are in Korean. Select 출항 준비 (Ready) at the harbor. A crew of 6–8 can sail together on one server. Arrived early? Try 신호 연습 (signal practice) on your own, then select 연습 끝내기 to return.',
     games: [
       ['Live · Ages 16+', 'The Last Lighthouse', 'Remember the clues from passing ships, ration your fuel and climb the lighthouse. Only one keeper gets to light the beacon.', 'Play on Roblox ↗', 'The Last Lighthouse game artwork'],
-      ['In playtesting', 'Small Airport', 'Sort bags and leave a path for incoming cargo. Win the card duel to reach the final, where you can move only one plane per turn.', 'Watch all four events', 'Two planes on the airport taxiway'],
-      ['In playtesting', 'Aquarium After Hours', 'Which pipe will your rival block? Turn two valves to fill both target tanks and keep the danger tank dry.', 'Try the solo puzzle', 'Aquarium control room showing the target and actual water levels']
+      ['Live · Ages 16+', 'Small Airport', 'Sort bags and leave a path for incoming cargo. Win the card duel to reach the final, where you can move only one plane per turn.', 'Play on Roblox ↗', 'Two planes on the airport taxiway'],
+      ['Live · Ages 16+', 'Aquarium After Hours', 'Which pipe will your rival block? Turn two valves to fill both target tanks and keep the danger tank dry.', 'Play on Roblox ↗', 'Aquarium control room showing the target and actual water levels']
     ]},
   'pt-BR': {
     language: 'Idioma', title: 'Jogos', ready: 'Os controles estão em coreano. No porto, toque em 출항 준비 (Pronto). A viagem começa com 6 a 8 jogadores prontos no mesmo servidor. Chegou cedo? Toque em 신호 연습 para treinar os sinais a sós e em 연습 끝내기 para voltar.',
     games: [
       ['Disponível · 16 anos ou mais', 'O Último Faroleiro', 'Memorize as pistas dos navios, divida o combustível e suba o farol. Só um faroleiro vai acender a luz.', 'Jogar no Roblox ↗', 'Arte do jogo do último faroleiro'],
-      ['Em teste', 'Pequeno Aeroporto', 'Separe as malas e deixe passagem para a carga. Vença o duelo de cartas para chegar à final, em que só um avião pode se mover por turno.', 'Ver as quatro provas', 'Dois aviões na pista de táxi'],
-      ['Em teste', 'Aquário Após o Fechamento', 'Qual cano seu rival vai bloquear? Ajuste duas válvulas para encher os dois tanques até a marca e deixar o tanque de perigo vazio.', 'Experimentar o desafio solo', 'Sala de controle com a meta e a quantidade de água em cada tanque']
+      ['Disponível · 16 anos ou mais', 'Pequeno Aeroporto', 'Separe as malas e deixe passagem para a carga. Vença o duelo de cartas para chegar à final, em que só um avião pode se mover por turno.', 'Jogar no Roblox ↗', 'Dois aviões na pista de táxi'],
+      ['Disponível · 16 anos ou mais', 'Aquário Após o Fechamento', 'Qual cano seu rival vai bloquear? Ajuste duas válvulas para encher os dois tanques até a marca e deixar o tanque de perigo vazio.', 'Jogar no Roblox ↗', 'Sala de controle com a meta e a quantidade de água em cada tanque']
     ]},
   es: {
     language: 'Idioma', title: 'Juegos', ready: 'Los controles están en coreano. En el puerto, pulsa 출항 준비 (Listo). Cuando hay de 6 a 8 jugadores listos en el mismo servidor, el grupo zarpa. ¿Llegaste temprano? Pulsa 신호 연습 para practicar las señales a solas y 연습 끝내기 para volver.',
     games: [
       ['Disponible · A partir de 16 años', 'El último farero', 'Recuerda las pistas de los barcos, reparte el combustible y sube al faro. Solo un farero encenderá la luz.', 'Jugar en Roblox ↗', 'Ilustración del juego del último farero'],
-      ['En pruebas', 'Pequeño aeropuerto', 'Clasifica maletas y deja paso a la carga. Gana el duelo de cartas para llegar a la final, donde solo puedes mover un avión por turno.', 'Ver las cuatro pruebas', 'Dos aviones en la calle de rodaje'],
-      ['En pruebas', 'Acuario tras el cierre', '¿Qué tubo bloqueará tu rival? Ajusta dos válvulas para llenar ambos tanques hasta la marca y dejar vacío el tanque de peligro.', 'Probar el reto individual', 'Sala de control con las metas y el agua que llegó a cada tanque']
+      ['Disponible · A partir de 16 años', 'Pequeño aeropuerto', 'Clasifica maletas y deja paso a la carga. Gana el duelo de cartas para llegar a la final, donde solo puedes mover un avión por turno.', 'Jugar en Roblox ↗', 'Dos aviones en la calle de rodaje'],
+      ['Disponible · A partir de 16 años', 'Acuario tras el cierre', '¿Qué tubo bloqueará tu rival? Ajusta dos válvulas para llenar ambos tanques hasta la marca y dejar vacío el tanque de peligro.', 'Jugar en Roblox ↗', 'Sala de control con las metas y el agua que llegó a cada tanque']
     ]}
 };
 function languageFor(locale) {
@@ -234,7 +236,11 @@ function showLanguage(lang) {
   document.documentElement.lang = lang;
   document.title = 'Big Brain Bash · ' + (copy?.title ?? '게임 모음');
   select.value = lang;
-  const puzzleLink = cards[2].querySelector('.copy a');
+  const puzzleLink = document.querySelector('#aquarium-puzzle');
+  const puzzleLabels = {ko: '혼자 물길 퍼즐 풀기', en: 'Try the solo puzzle', 'pt-BR': 'Experimentar o desafio solo', es: 'Probar el reto individual'};
+  puzzleLink.textContent = puzzleLabels[lang];
+  const airportLabels = {ko: '네 종목 플레이 영상 보기', en: 'Watch all four events', 'pt-BR': 'Ver as quatro provas', es: 'Ver las cuatro pruebas'};
+  document.querySelector('#airport-video').textContent = airportLabels[lang];
   const puzzlePath = puzzleLink.getAttribute('href').split('?')[0];
   puzzleLink.setAttribute('href', puzzlePath + '?lang=' + encodeURIComponent(lang));
   const videoLabels = {ko: '수조와 밸브 조작 보기 · 12초', en: 'Watch the tanks and valves · 12 sec', 'pt-BR': 'Ver os tanques e as válvulas · 12 s', es: 'Ver los tanques y las válvulas · 12 s'};
