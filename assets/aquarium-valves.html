@@ -2,7 +2,8 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>문 닫는 수족관 · 결승 연습</title>
+<title>문 닫는 수족관 | 시그널 베이</title>
+<link rel="icon" href="signal-bay/studio.png">
 <style>
 *{box-sizing:border-box} body{margin:0;background:#0b2329;color:#eef7ec;font:16px/1.5 "Malgun Gothic",sans-serif}
 main{max-width:820px;margin:auto;padding:clamp(16px,4vw,40px)} h1{font-size:clamp(24px,4vw,36px);margin:0} p{margin:8px 0 18px}
@@ -14,9 +15,23 @@ select,button{font:inherit;min-height:44px;border:1px solid #86a5a1;border-radiu
 select{display:block;width:100%;background:#edf2e8;color:#12303a}button{cursor:pointer;font-weight:bold;background:#d4f49e;color:#152b26}
 button.secondary{background:transparent;color:#e6f5ed}.goals span{background:#21434a;border-left:4px solid #92cfc7;padding:6px 10px}.goals .danger{border-color:#ffad88}
 output{display:block;font-weight:bold;margin:12px 0}.actions{display:flex;gap:10px;flex-wrap:wrap}
-nav a{display:inline-flex;align-items:center;min-height:44px;color:#b9ece1;text-underline-offset:3px}
+body{background:#021e39;color:#fff1bf;font-family:"Bahnschrift","Malgun Gothic",sans-serif}
+main{max-width:880px}
+figure{background:#08283e;border-color:#2b596c}
+figcaption{background:#113850}
+.goals span{background:#103750;border-color:#50eadc}
+button,#play{background:#ffbf32;color:#011629;border-color:#ffbf32}
+button.secondary{background:transparent;color:#fff1bf}
+a,button,select{border-radius:8px}
+:focus-visible{outline:3px solid #50eadc;outline-offset:3px}
+nav{display:flex;gap:9px 24px;align-items:center;flex-wrap:wrap}
+nav a{display:inline-flex;align-items:center;min-height:44px;color:#50eadc;text-underline-offset:3px}
+#play{padding:5px 16px;text-decoration:none;font-weight:bold}
+#series{display:inline-flex;align-items:center;gap:9px;font:italic 900 26px/1.2 "Bookman Old Style",Georgia,serif;color:#ffbf32;text-decoration:none;margin-bottom:16px}
+#series img{border-radius:50%}
 </style>
 <main>
+<a id="series" href="../index.html?lang=ko#aquarium"><img src="signal-bay/studio.png" width="40" height="40" alt="Faust Dyn Games">Signal Bay</a>
 <h1>문 닫는 수족관</h1>
 <p>앞뒤 밸브를 돌려 두 수조에 필요한 만큼 물을 보내세요. 위험 격실은 비워 두세요.</p>
 <div class="goals" id="goals"></div>
@@ -24,7 +39,9 @@ nav a{display:inline-flex;align-items:center;min-height:44px;color:#b9ece1;text-
 <div class="controls"><label>앞 밸브<select id="front"></select></label><label>뒤 밸브<select id="back"></select></label></div>
 <div class="actions"><button id="send">물 보내기</button><button id="next" class="secondary">다음 문제</button></div>
 <output id="result" aria-live="polite"></output>
-<nav><a id="lighthouse" href="../index.html#lighthouse">마지막 등대지기 참가 안내</a></nav>
+<nav><a id="play" href="https://www.roblox.com/ko/games/112713942147109">Roblox에서 플레이 · 16+</a>
+<a id="watch" href="../watch/aquarium-ko.html">30초 예고편과 퀴즈</a>
+<a id="games" href="../index.html?lang=ko#aquarium">세 작품 보기</a></nav>
 </main>
 <script>
 "use strict";
@@ -33,7 +50,6 @@ const levels = [[2,1,0],[2,0,1],[1,2,0],[1,0,2],[0,1,2],[0,2,1]];
 const valves = [[0,1,2],[0,2,1],[1,0,2]];
 const locales = {
   ko: {
-    lighthouse:"마지막 등대지기 참가 안내",
     title:"문 닫는 수족관", intro:"앞뒤 밸브를 돌려 두 수조에 필요한 만큼 물을 보내세요. 위험 격실은 비워 두세요.",
     stages:["앞 밸브","상단","하단","뒤 밸브"], settings:["직통","2번과 3번 교환","1번과 2번 교환"],
     send:"물 보내기", next:"다음 문제", goal:"수조 · 목표", danger:"위험 격실 · 목표",
@@ -42,7 +58,6 @@ const locales = {
     outcomes:["두 수조를 채웠어요!","위험 격실에 물이 들어갔어요.","안전하지만 수조의 물 양을 다시 맞춰 보세요."]
   },
   en: {
-    lighthouse:"How to join The Last Lighthouse",
     title:"Aquarium After Hours", intro:"Turn both valves to fill the two tanks to their targets. Keep the danger tank empty.",
     stages:["Front","Upper","Lower","Rear"], settings:["Straight through","Swap 2 and 3","Swap 1 and 2"],
     send:"Send water", next:"Next puzzle", goal:"Tank · target", danger:"Danger tank · target",
@@ -51,7 +66,6 @@ const locales = {
     outcomes:["Both tanks hit their targets!","Water reached the danger tank.","The danger tank is empty. Adjust the valves to hit both targets."]
   },
   pt: {
-    lighthouse:"Como jogar O Último Faroleiro",
     title:"Aquário Após o Fechamento", intro:"Gire as duas válvulas para atingir a meta de cada tanque. Deixe o tanque de perigo vazio.",
     stages:["Válvula 1","Superior","Inferior","Válvula 2"], settings:["Em linha reta","Trocar 2 e 3","Trocar 1 e 2"],
     send:"Enviar água", next:"Próximo desafio", goal:"Tanque · meta", danger:"Tanque de perigo · meta",
@@ -60,7 +74,6 @@ const locales = {
     outcomes:["Os dois tanques atingiram a meta!","A água chegou ao tanque de perigo.","O tanque de perigo está vazio. Ajuste as válvulas para atingir as duas metas."]
   },
   es: {
-    lighthouse:"Cómo jugar a El último farero",
     title:"Acuario tras el cierre", intro:"Gira las dos válvulas hasta que cada tanque reciba la cantidad indicada. Deja vacío el tanque de peligro.",
     stages:["Válvula 1","Superior","Inferior","Válvula 2"], settings:["Paso directo","Intercambiar 2 y 3","Intercambiar 1 y 2"],
     send:"Enviar agua", next:"Siguiente reto", goal:"Tanque · objetivo", danger:"Tanque de peligro · objetivo",
@@ -73,10 +86,22 @@ const requested = new URLSearchParams(location.search).get("lang") || navigator.
 const base = requested.toLowerCase().split("-")[0];
 const lang = Object.hasOwn(locales,base) ? base : "en";
 const copy = locales[lang];
-document.documentElement.lang = lang === "pt" ? "pt-BR" : lang;
-el("lighthouse").textContent = copy.lighthouse;
-el("lighthouse").href = "../index.html?lang=" + document.documentElement.lang + "#lighthouse";
-document.title = document.querySelector("h1").textContent = copy.title;
+const links = {"ko": {"play": "https://www.roblox.com/ko/games/112713942147109", "locale": "ko", "name": "문 닫는 수족관 | 시그널 베이", "page": "watch/aquarium-ko.html", "action": "Roblox에서 플레이", "games": "세 작품 보기", "watch": "30초 예고편과 퀴즈"}, "en": {"play": "https://www.roblox.com/games/112713942147109", "locale": "en-US", "name": "Aquarium After Hours | Signal Bay", "page": "watch/aquarium-en-US.html", "action": "Play on Roblox", "games": "All three games", "watch": "30s trailer & quiz"}, "es": {"play": "https://www.roblox.com/es/games/112713942147109", "locale": "es-419", "name": "Acuario tras el cierre | Signal Bay", "page": "watch/aquarium-es-419.html", "action": "Juega en Roblox", "games": "Ver los tres juegos", "watch": "Tráiler de 30 s y reto"}, "pt": {"play": "https://www.roblox.com/pt/games/112713942147109", "locale": "pt-BR", "name": "Aquário Após o Fechamento | Signal Bay", "page": "watch/aquarium-pt-BR.html", "action": "Jogue na Roblox", "games": "Ver os três jogos", "watch": "Trailer de 30 s e desafio"}}[lang];
+document.documentElement.lang = links.locale;
+el("games").href = el("series").href = "../index.html?lang=" + links.locale + "#aquarium";
+el("games").textContent = links.games;
+el("watch").href = "../" + links.page;
+if(new URLSearchParams(location.search).get("view")==="vertical"){
+  el("watch").hash="#youtube-shorts";
+  const home=new URL(el("games").href);
+  home.searchParams.set("view","vertical");
+  el("games").href=el("series").href=home.href;
+}
+el("watch").textContent = links.watch;
+el("play").href = links.play;
+el("play").textContent = links.action + " · 16+";
+document.title = links.name;
+document.querySelector("h1").textContent = copy.title;
 document.querySelector("main > p").textContent = copy.intro;
 el("front").parentElement.firstChild.textContent = copy.stages[0];
 el("back").parentElement.firstChild.textContent = copy.stages[3];

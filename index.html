@@ -1,365 +1,161 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en-US">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Big Brain Bash · 게임 모음</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#021e39">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Signal Bay | Faust Dyn Games</title>
+<meta name="description" content="Roblox 16+ · Faust Dyn Games makes puzzle games you can play against friends. Find your next move at the lighthouse, the airport and the aquarium in Signal Bay.">
 <link rel="canonical" href="https://faustdyn-ctrl.github.io/big-brain-bash/">
-<meta name="description" content="Which flag did you see? Which bag is missing? Which route is safe? Try three 30-second trailer quizzes and play with friends on Roblox (16+).">
+<link rel="alternate" hreflang="ko" href="https://faustdyn-ctrl.github.io/big-brain-bash/ko.html">
+<link rel="alternate" hreflang="en-US" href="https://faustdyn-ctrl.github.io/big-brain-bash/en-US.html">
+<link rel="alternate" hreflang="es-419" href="https://faustdyn-ctrl.github.io/big-brain-bash/es-419.html">
+<link rel="alternate" hreflang="pt-BR" href="https://faustdyn-ctrl.github.io/big-brain-bash/pt-BR.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Faust Dyn Games">
-<meta property="og:title" content="Big Brain Bash | Three Roblox puzzles">
-<meta property="og:description" content="Which flag did you see? Which bag is missing? Which route is safe? Try three 30-second trailer quizzes and play with friends on Roblox (16+).">
+<meta property="og:title" content="Signal Bay | Faust Dyn Games">
+<meta property="og:description" content="Roblox 16+ · Faust Dyn Games makes puzzle games you can play against friends. Find your next move at the lighthouse, the airport and the aquarium in Signal Bay.">
 <meta property="og:url" content="https://faustdyn-ctrl.github.io/big-brain-bash/">
-<meta property="og:image" content="https://faustdyn-ctrl.github.io/big-brain-bash/assets/faust-dyn-games.jpg">
-<meta property="og:image:alt" content="Faust Dyn Games with a lighthouse, an airplane and an aquarium">
-<meta property="og:image:width" content="2560">
-<meta property="og:image:height" content="1440">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://faustdyn-ctrl.github.io/big-brain-bash/assets/faust-dyn-games.jpg?v=sb1221">
+<meta property="og:image:alt" content="Signal Bay | Faust Dyn Games">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-* { box-sizing: border-box }
-body { margin: 0; background: #111e28; color: #fff6df; font: 1rem/1.65 "Malgun Gothic", sans-serif; word-break: keep-all }
-main { max-width: 1100px; margin: auto; padding: clamp(18px, 4vw, 52px) }
-h1 { margin: 0 0 20px; font: 900 clamp(38px, 7vw, 82px)/1 "Arial Black", system-ui, sans-serif; letter-spacing: -.055em }
-h2 { margin: .3em 0; line-height: 1.25; font-size: clamp(23px, 3vw, 34px) }
-p { margin: 0 0 1em }
-.feature { display: grid; grid-template-columns: 3fr 2fr; align-items: center; background: #faefd4; color: #172531 }
-img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover }
-.copy { padding: clamp(14px, 2.6vw, 32px) }
-.stage { font-weight: bold; font-size: .87rem }
-.games { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px }
-.games article { border-top: 3px solid #89c9bf; background: #1a303a }
-a { display: inline-block; padding: 8px 0; color: #b9ece1; text-underline-offset: 4px; font-weight: bold }
-.feature a { color: #172531 }
-.permalink, .play { min-height: 44px }
-.cinema { position:relative; background:#07151d; aspect-ratio:16/9; overflow:hidden; min-width:0 }
-.cinema picture,.cinema video { display:block; width:100%; height:100% }
-.cinema video { position:absolute; inset:0; object-fit:contain }
-.cinema .watch { position:absolute; inset:0; display:flex; align-items:flex-end; padding:12px;
-  text-decoration:none; color:#fff; background:linear-gradient(transparent 58%, #07151dc9) }
-.watch span { display:inline-flex; gap:9px; align-items:center; min-height:44px; padding:6px 15px;
-  border-radius:24px; font-size:.95rem; line-height:1.25; color:#101e26; background:#ffda79 }
-.watch span::before { content:""; border-left:11px solid; border-top:7px solid transparent; border-bottom:7px solid transparent }
-.watch:hover span,.watch:focus-visible span { background:#fff6df }
-.cinema .watch:focus-visible { outline-offset:-4px }
-.cinema [hidden] { display:none }
-#language-picker { display:flex; gap:10px; align-items:center; justify-content:flex-end }
-#language-picker[hidden], #harbor-event .calendar[hidden] { display:none }
-#language { font:inherit; color:#fff6df; background:#1a303a; border:1px solid #89c9bf; padding:6px 12px; min-height:44px; border-radius:8px }
-a:focus-visible { outline: 3px solid #e79923; outline-offset: 3px }
-@media (max-width: 720px) { .feature,.games { grid-template-columns: 1fr } .games { gap: 22px } }
-</style>
+<meta name="twitter:title" content="Signal Bay | Faust Dyn Games">
+<meta name="twitter:description" content="Roblox 16+ · Faust Dyn Games makes puzzle games you can play against friends. Find your next move at the lighthouse, the airport and the aquarium in Signal Bay.">
+<meta name="twitter:image" content="https://faustdyn-ctrl.github.io/big-brain-bash/assets/faust-dyn-games.jpg?v=sb1221">
+<link rel="icon" href="assets/signal-bay/studio.webp">
+<link rel="stylesheet" href="assets/signal-bay/bay.css?v=sb1221">
+<script defer src="assets/signal-bay/bay.js?v=sb1221"></script>
+</head>
+<body>
+<header>
+<a class="studio" href="#home"><img src="assets/signal-bay/studio.webp" width="52" height="52" alt="">Faust Dyn Games</a>
+<div class="local"><span class="age"><span>Roblox · </span>16+</span>
+<label class="choice" hidden><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select id="language" aria-label="Choose a language"><option value="ko" lang="ko" data-link="ko.html">한국어</option><option value="en" lang="en-US" data-link="en-US.html" selected>English</option><option value="es" lang="es-419" data-link="es-419.html">Español</option><option value="pt" lang="pt-BR" data-link="pt-BR.html">Português</option></select></label></div>
+</header>
+<div id="home">
+<div lang="en-US" data-language="Choose a language" data-title="Signal Bay | Faust Dyn Games" data-description="Roblox 16+ · Faust Dyn Games makes puzzle games you can play against friends. Find your next move at the lighthouse, the airport and the aquarium in Signal Bay.">
 <main>
-  <label id="language-picker" hidden><span>언어</span>
-    <select id="language" aria-label="언어">
-      <option value="ko">한국어</option><option value="en">English</option>
-      <option value="pt-BR">Português (Brasil)</option><option value="es">Español</option>
-    </select>
-  </label>
-  <h1 lang="en">Big Brain Bash</h1>
-  <article class="feature" id="lighthouse">
-    <picture><source type="image/webp" srcset="assets/thumbnail-final.webp"><img src="assets/thumbnail-final.png" alt="마지막 등대지기 대표 이미지" width="1920" height="1080" style="height:auto" fetchpriority="high"></picture>
-    <div class="copy">
-      <span class="stage">공개 · 16세 이상</span>
-      <h2>마지막 등대지기</h2>
-      <p>배의 단서를 기억하고 연료를 나눠 쓰며 등대를 오르세요. 마지막에 불을 밝힐 사람은 한 명입니다.</p>
-      <p>항구에서 <strong>출항 준비</strong>를 누르세요. 같은 서버에서 6~8명이 준비하면 출항합니다. 혼자 먼저 도착했다면 <strong>혼자 연습</strong>으로 신호 퍼즐을 풀고 <strong>항구로 돌아가기</strong>를 누르세요.</p>
-      <a class="play" href="https://www.roblox.com/join/xbkxa">Roblox에서 플레이 ↗</a>
-      <div><a id="lighthouse-video" href="assets/lighthouse-playtest.mp4">등대지기 플레이 영상 · 12초</a></div>
-      <div id="harbor-event" hidden>
-        <a href="https://www.roblox.com/events/4176408993815724682"></a>
-        <time datetime="2026-12-12T21:00:00Z"></time> <a class="calendar" href="assets/harbor-playtest.ics" download>달력에 저장</a>
-        <div><a class="crew" href="https://github.com/faustdyn-ctrl/big-brain-bash/issues/1">모집글 보기 · 참가 댓글 남기기</a></div>
-      </div>
-    </div>
-  </article>
-  <div class="games">
-    <article id="airport">
-      <picture><source type="image/webp" srcset="assets/thumbnail.webp"><img src="assets/thumbnail.png" alt="작은 공항의 두 비행기" loading="lazy"></picture>
-      <div class="copy">
-        <span class="stage">공개 · 16세 이상</span>
-        <h2>작은 공항</h2>
-        <p>가방을 분류하고 화물이 지나갈 길을 남겨 두세요. 카드 대결을 통과하면, 한 턴에 한 대씩 비행기를 움직이는 결승이 기다립니다.</p>
-        <a class="play" href="https://www.roblox.com/games/117910640782747">Roblox에서 플레이 ↗</a>
-        <div><a id="airport-video" href="assets/small-airport-r30c-four-events.mp4">네 종목 플레이 영상 보기</a></div>
-      </div>
-    </article>
-    <article id="aquarium">
-      <img src="assets/aquarium-tank-delivery.jpg" alt="세 수조 위에 목표량과 도착량이 표시된 수족관 정비실" loading="lazy">
-      <div class="copy">
-        <span class="stage">공개 · 16세 이상</span>
-        <h2>문 닫는 수족관</h2>
-        <p>상대가 어느 관을 막을지 예측하세요. 밸브 두 개로 목표 수조 두 곳을 채우고 위험 수조는 비워 둘 수 있을까요?</p>
-        <a class="play" href="https://www.roblox.com/games/117541000005212">Roblox에서 플레이 ↗</a>
-        <div><a id="aquarium-puzzle" href="assets/aquarium-valves.html">혼자 물길 퍼즐 풀기</a></div>
-        <div><a id="aquarium-video" href="assets/aquarium-play.mp4">수조와 밸브 조작 보기 · 12초</a></div>
-      </div>
-    </article>
-  </div>
+<div class="poster">
+<div class="coast"><picture><source srcset="assets/signal-bay/bay.webp" type="image/webp"><img src="assets/signal-bay/bay.png" width="2022" height="778" alt="Sunset over Signal Bay. A lighthouse shines on the left, a plane climbs above a small airport, and fish swim behind curved glass on the right." fetchpriority="high"></picture></div>
+<div class="wordmark"><div class="glints"><h1 lang="en">Signal Bay</h1></div><p class="tag">Two beams. One taxiway. Three tanks.</p></div>
+</div>
+<div class="works">
+<article class="work" id="lighthouse">
+<a class="emblem-link" href="watch/lighthouse-en-US.html" aria-label="The Last Lighthouse · 30s trailer &amp; quiz"><picture><source srcset="assets/signal-bay/lighthouse.webp" type="image/webp"><img class="emblem" src="assets/signal-bay/lighthouse.png" alt="" width="216" height="216"></picture></a>
+<h2 class="name"><a href="watch/lighthouse-en-US.html">The Last Lighthouse</a></h2>
+<p class="hook">Which flag was flying on the middle ship?</p>
+<div class="start"><a class="play" href="https://www.roblox.com/games/129820970861158" aria-label="Play on Roblox · The Last Lighthouse">Play on Roblox<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a class="watch" href="watch/lighthouse-en-US.html" aria-label="30s trailer &amp; quiz · The Last Lighthouse">30s trailer &amp; quiz</a></div>
+</article>
+<article class="work" id="airport">
+<a class="emblem-link" href="watch/airport-en-US.html" aria-label="Small Airport · 30s trailer &amp; quiz"><picture><source srcset="assets/signal-bay/airport.webp" type="image/webp"><img class="emblem" src="assets/signal-bay/airport.png" alt="" width="216" height="216"></picture></a>
+<h2 class="name"><a href="watch/airport-en-US.html">Small Airport</a></h2>
+<p class="hook">Two planes share one taxiway. Which goes first?</p>
+<div class="start"><a class="play" href="https://www.roblox.com/games/136592773527238" aria-label="Play on Roblox · Small Airport">Play on Roblox<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a class="watch" href="watch/airport-en-US.html" aria-label="30s trailer &amp; quiz · Small Airport">30s trailer &amp; quiz</a></div>
+</article>
+<article class="work" id="aquarium">
+<a class="emblem-link" href="watch/aquarium-en-US.html" aria-label="Aquarium After Hours · 30s trailer &amp; quiz"><picture><source srcset="assets/signal-bay/aquarium.webp" type="image/webp"><img class="emblem" src="assets/signal-bay/aquarium.png" alt="" width="216" height="216"></picture></a>
+<h2 class="name"><a href="watch/aquarium-en-US.html">Aquarium After Hours</a></h2>
+<p class="hook">Can you fill two tanks without a drop reaching the third?</p>
+<div class="start"><a class="play" href="https://www.roblox.com/games/112713942147109" aria-label="Play on Roblox · Aquarium After Hours">Play on Roblox<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a class="watch" href="watch/aquarium-en-US.html" aria-label="30s trailer &amp; quiz · Aquarium After Hours">30s trailer &amp; quiz</a></div>
+</article>
+</div>
+<p class="rules"><strong>Roblox · 16+</strong><br>A match starts when 6–8 players on the same server are ready. Practice solo while you wait.</p>
 </main>
-<script>
-const picker = document.querySelector('#language-picker');
-const select = document.querySelector('#language');
-const cards = Array.from(document.querySelectorAll('main article'));
-const fields = ['.stage', 'h2', 'p', '.play'];
-const original = cards.map(card => ({
-  words: fields.map(selector => card.querySelector(selector).textContent),
-  alt: card.querySelector('img').alt
-}));
-const instructions = cards[0].querySelectorAll('p')[1];
-const koreanInstructions = instructions.cloneNode(true);
-const trailerLanguages = {
-  ko: ['KR','예고편 보기 · 30초'], en: ['EN','Watch trailer · 30s'],
-  'pt-BR': ['PT-BR','Ver trailer · 30 s'], es: ['ES-419','Ver tráiler · 30 s']
-};
-const shareLabels = {
-  ko: ['ko','예고편 퀴즈 풀고 공유하기'], en: ['en-US','Try the trailer quiz and share'],
-  'pt-BR': ['pt-BR','Responda ao quiz do trailer e compartilhe'], es: ['es-419','Resuelve el reto del tráiler y compártelo']
-};
-const trailers = ['The-Last-Lighthouse','Small-Airport','Aquarium-After-Hours'].map((title,i) => {
-  const card = cards[i];
-  const share = document.createElement('a');
-  share.className = 'permalink';
-  const shareRow = document.createElement('div');
-  shareRow.append(share);
-  card.querySelector('.copy').append(shareRow);
-  const frame = document.createElement('div');
-  frame.className = 'cinema';
-  const art = card.firstElementChild;
-  art.before(frame);
-  const watch = document.createElement('a');
-  watch.className = 'watch';
-  const caption = document.createElement('span');
-  watch.append(caption);
-  const video = document.createElement('video');
-  video.controls = true;
-  video.playsInline = true;
-  video.preload = 'none';
-  video.hidden = true;
-  frame.append(art,watch,video);
-  function reset() {
-    video.pause();
-    video.hidden = true;
-    watch.hidden = false;
-    if (video.hasAttribute('src')) {
-      video.removeAttribute('src');
-      video.load();
-    }
-  }
-  watch.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    event.preventDefault();
-    trailers.forEach(other => { if (other.video !== video) other.reset(); });
-    video.src = watch.href;
-    video.hidden = false;
-    watch.hidden = true;
-    video.focus({preventScroll:true});
-    video.play().catch(error => {
-      if (error.name !== 'AbortError' && !video.hidden && video.error) reset();
-    });
-  });
-  video.addEventListener('error', () => { if (video.hasAttribute('src')) reset(); });
-  video.addEventListener('ended', reset);
-  return {video, reset, localize(lang) {
-    reset();
-    const [region,shareLabel] = shareLabels[lang];
-    share.href = 'watch/' + card.id + '-' + region + '.html';
-    share.hreflang = region;
-    share.textContent = shareLabel + ' ↗';
-    share.setAttribute('aria-label', card.querySelector('h2').textContent + ' · ' + shareLabel);
-    const [suffix,label] = trailerLanguages[lang];
-    watch.href = 'assets/trailers/' + title + '-' + suffix + '-30s.mp4';
-    watch.hreflang = lang === 'es' ? 'es-419' : lang;
-    caption.textContent = label;
-    const name = card.querySelector('h2').textContent + ' · ' + label;
-    watch.setAttribute('aria-label',name);
-    video.setAttribute('aria-label',name);
-    if (i === 0) {
-      const poster = 'assets/trailers/' + title + '-' + suffix + '.jpg';
-      art.querySelector('source')?.remove();
-      art.querySelector('img').src = poster;
-      video.poster = poster;
-    }
-  }};
-});
-const translations = {
-  en: {
-    language: 'Language', title: 'Games', ready: 'At the harbor, select “Ready”. The voyage starts when 6 to 8 players on the same server are ready. If you’re the first to arrive, choose “Practice” to try the signal puzzle, then “Back to port” to return.',
-    games: [
-      ['Live · Ages 16+', 'The Last Lighthouse', 'Remember the clues from passing ships, ration your fuel and climb the lighthouse. Only one keeper gets to light the beacon.', 'Play on Roblox ↗', 'The Last Lighthouse game artwork'],
-      ['Live · Ages 16+', 'Small Airport', 'Sort bags and leave a path for incoming cargo. Win the card duel to reach the final, where you can move only one plane per turn.', 'Play on Roblox ↗', 'Two planes on the airport taxiway'],
-      ['Live · Ages 16+', 'Aquarium After Hours', 'Which pipe will your rival block? Turn two valves to fill both target tanks and keep the danger tank dry.', 'Play on Roblox ↗', 'Aquarium control room showing the target and actual water levels']
-    ]},
-  'pt-BR': {
-    language: 'Idioma', title: 'Jogos', ready: 'No porto, toque em “Pronto”. A viagem começa quando 6 a 8 jogadores do mesmo servidor estiverem prontos. Chegou primeiro? Toque em “Treinar só” para praticar os sinais. Quando terminar, selecione “Voltar ao porto”.',
-    games: [
-      ['Disponível · 16 anos ou mais', 'O Último Faroleiro', 'Memorize as pistas dos navios, divida o combustível e suba o farol. Só um faroleiro vai acender a luz.', 'Jogar no Roblox ↗', 'Arte do jogo do último faroleiro'],
-      ['Disponível · 16 anos ou mais', 'Pequeno Aeroporto', 'Separe as malas e deixe passagem para a carga. Vença o duelo de cartas para chegar à final, em que só um avião pode se mover por turno.', 'Jogar no Roblox ↗', 'Dois aviões na pista de táxi'],
-      ['Disponível · 16 anos ou mais', 'Aquário Após o Fechamento', 'Qual cano seu rival vai bloquear? Ajuste duas válvulas para encher os dois tanques até a marca e deixar o tanque de perigo vazio.', 'Jogar no Roblox ↗', 'Sala de controle com a meta e a quantidade de água em cada tanque']
-    ]},
-  es: {
-    language: 'Idioma', title: 'Juegos', ready: 'En el puerto, pulsa «Listo». La travesía empieza cuando hay entre 6 y 8 jugadores listos en el mismo servidor. Si llegas primero, elige «Practicar» para probar el reto de las señales y luego «Volver al puerto».',
-    games: [
-      ['Disponible · A partir de 16 años', 'El último farero', 'Recuerda las pistas de los barcos, reparte el combustible y sube al faro. Solo un farero encenderá la luz.', 'Jugar en Roblox ↗', 'Ilustración del juego del último farero'],
-      ['Disponible · A partir de 16 años', 'Pequeño aeropuerto', 'Clasifica maletas y deja paso a la carga. Gana el duelo de cartas para llegar a la final, donde solo puedes mover un avión por turno.', 'Jugar en Roblox ↗', 'Dos aviones en la calle de rodaje'],
-      ['Disponible · A partir de 16 años', 'Acuario tras el cierre', '¿Qué tubo bloqueará tu rival? Ajusta dos válvulas para llenar ambos tanques hasta la marca y dejar vacío el tanque de peligro.', 'Jugar en Roblox ↗', 'Sala de control con las metas y el agua que llegó a cada tanque']
-    ]}
-};
-function languageFor(locale) {
-  const base = locale.toLowerCase().split('-')[0];
-  return base === 'pt' ? 'pt-BR' : ['es', 'en', 'ko'].includes(base) ? base : null;
-}
-let harborTimer;
-function updateHarborEvent() {
-  clearTimeout(harborTimer);
-  const lang = document.documentElement.lang;
-  const event = document.querySelector('#harbor-event');
-  const time = event.querySelector('time');
-  const start = new Date(time.dateTime);
-  const end = new Date('2026-12-12T21:45:00Z');
-  const now = Date.now();
-  event.hidden = now >= end;
-  if (event.hidden) return;
-
-  const live = now >= start;
-  const labels = live
-    ? {ko: '항구 플레이테스트 진행 중', en: 'Harbor playtest in progress', 'pt-BR': 'Teste no porto em andamento', es: 'Prueba en el puerto en curso'}
-    : {ko: '항구 플레이테스트 일정', en: 'Harbor playtest details', 'pt-BR': 'Teste no porto', es: 'Prueba en el puerto'};
-  event.querySelector('a').textContent = labels[lang] + ' ↗';
-  event.querySelector('.calendar').hidden = live;
-  const localTime = new Intl.DateTimeFormat(lang, {month:'short', day:'numeric', hour:'numeric', minute:'2-digit', timeZoneName:'short'});
-  time.textContent = localTime.formatRange(start, end);
-  const next = live ? end : start;
-  harborTimer = setTimeout(updateHarborEvent, Math.min(next - now, 2147483647));
-}
-window.addEventListener('pageshow', updateHarborEvent);
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) updateHarborEvent();
-});
-function showLanguage(lang) {
-  const copy = translations[lang];
-  document.documentElement.lang = lang;
-  document.title = 'Big Brain Bash · ' + (copy?.title ?? '게임 모음');
-  select.value = lang;
-  const puzzleLink = document.querySelector('#aquarium-puzzle');
-  const puzzleLabels = {ko: '혼자 물길 퍼즐 풀기', en: 'Try the solo puzzle', 'pt-BR': 'Experimentar o desafio solo', es: 'Probar el reto individual'};
-  puzzleLink.textContent = puzzleLabels[lang];
-  const airportLabels = {ko: '네 종목 플레이 영상 보기', en: 'Watch all four events', 'pt-BR': 'Ver as quatro provas', es: 'Ver las cuatro pruebas'};
-  document.querySelector('#airport-video').textContent = airportLabels[lang];
-  const puzzlePath = puzzleLink.getAttribute('href').split('?')[0];
-  puzzleLink.setAttribute('href', puzzlePath + '?lang=' + encodeURIComponent(lang));
-  const videoLabels = {ko: '수조와 밸브 조작 보기 · 12초', en: 'Watch the tanks and valves · 12 sec', 'pt-BR': 'Ver os tanques e as válvulas · 12 s', es: 'Ver los tanques y las válvulas · 12 s'};
-  document.querySelector('#aquarium-video').textContent = videoLabels[lang];
-  const lighthouseLabels = {ko: '등대지기 플레이 영상 · 12초', en: 'Watch lighthouse gameplay · 12 sec', 'pt-BR': 'Ver o jogo do farol · 12 s', es: 'Ver el juego del faro · 12 s'};
-  document.querySelector('#lighthouse-video').textContent = lighthouseLabels[lang];
-  select.setAttribute('aria-label', copy?.language ?? '언어');
-  picker.querySelector('span').textContent = copy?.language ?? '언어';
-  cards.forEach((card, index) => {
-    const words = copy?.games[index] ?? original[index].words;
-    fields.forEach((field, i) => { card.querySelector('.copy').querySelector(field).textContent = words[i]; });
-    card.querySelector('img').alt = words[4] ?? original[index].alt;
-    trailers[index].localize(lang);
-  });
-  if (copy) instructions.textContent = copy.ready;
-  else instructions.replaceChildren(...koreanInstructions.cloneNode(true).childNodes);
-  const event = document.querySelector('#harbor-event');
-  const calendarLabels = {ko: '달력에 저장', en: 'Add to calendar', 'pt-BR': 'Adicionar ao calendário', es: 'Añadir al calendario'};
-  event.querySelector('.calendar').textContent = calendarLabels[lang];
-  const crewLabels = {ko: '모집글 보기 · 참가 댓글 남기기', en: 'Join the crew discussion', 'pt-BR': 'Conversar com a tripulação', es: 'Hablar con la tripulación'};
-  event.querySelector('.crew').textContent = crewLabels[lang];
-  updateHarborEvent();
-}
-const preferred = (navigator.languages ?? [navigator.language]).map(languageFor).find(Boolean);
-const sharedLanguage = languageFor(new URLSearchParams(location.search).get('lang') ?? '');
-showLanguage(sharedLanguage ?? preferred ?? 'en');
-picker.hidden = false;
-select.addEventListener('change', () => {
-  const lang = select.value;
-  showLanguage(lang);
-  const url = new URL(location.href);
-  url.searchParams.set('lang', lang);
-  history.replaceState(history.state, '', url);
-});
-// BEGIN campaign Shorts links
-const shortsRegions = {"en": "en-US", "es": "es-419", "es-419": "es-419", "pt-BR": "pt-BR", "ko": "ko"};
-const shortsLabels = {"en-US": "Watch on YouTube Shorts", "es-419": "Ver en YouTube Shorts", "pt-BR": "Assistir no YouTube Shorts", "ko": "YouTube Shorts에서 보기"};
-const pendingShorts = new Set(["aquarium-es-419", "aquarium-pt-BR"]);
-const shortsGames = cards.map(card => card.id || card.querySelector('h2').id.replace(/-title$/, ''));
-const shortsLinks = cards.map(card => {
-  const row = document.createElement('div');
-  const link = document.createElement('a');
-  link.className = 'shorts-link';
-  link.style.display = 'inline-flex';
-  link.style.alignItems = 'center';
-  link.style.minHeight = '44px';
-  row.append(link);
-  card.querySelector('.copy').append(row);
-  return link;
-});
-function localizeShortsLinks() {
-  const region = shortsRegions[select.value];
-  shortsLinks.forEach((link, index) => {
-    link.parentElement.hidden = pendingShorts.has(shortsGames[index] + '-' + region);
-    if (link.parentElement.hidden) {
-      link.removeAttribute('href');
-      link.removeAttribute('hreflang');
-      link.textContent = '';
-      return;
-    }
-    link.href = 'watch/' + shortsGames[index] + '-' + region + '.html#youtube-shorts';
-    link.hreflang = region;
-    link.textContent = shortsLabels[region];
-  });
-}
-localizeShortsLinks();
-select.addEventListener('change', localizeShortsLinks);
-// END campaign Shorts links
-// BEGIN campaign weekend events
-{
-  const events = [{"game": "lighthouse", "start": "2026-12-19T21:00:00Z", "end": "2026-12-19T21:45:00Z", "url": "https://www.roblox.com/events/2077559571334955627", "calendar": "assets/weekend-lighthouse.ics"}, {"game": "airport", "start": "2026-12-19T21:45:00Z", "end": "2026-12-19T22:30:00Z", "url": "https://www.roblox.com/events/8279861232910074541", "calendar": "assets/weekend-airport.ics"}, {"game": "aquarium", "start": "2026-12-19T22:30:00Z", "end": "2026-12-19T23:15:00Z", "url": "https://www.roblox.com/events/6745191696321086059", "calendar": "assets/weekend-aquarium.ics"}];
-  const labels = {"en": ["Public lobby details", "Public lobby in progress", "Add to calendar"], "ko": ["공개 로비 일정", "공개 로비 진행 중", "달력에 저장"], "es-419": ["Detalles de la sala pública", "Sala pública en curso", "Agregar al calendario"], "pt-BR": ["Detalhes da sala pública", "Sala pública em andamento", "Adicionar ao calendário"]};
-  const regions = {es: 'es-419', 'es-419': 'es-419', en: 'en', ko: 'ko', 'pt-BR': 'pt-BR'};
-  const schedules = events.map(event => {
-    const card = cards.find(card => (card.id || card.querySelector('h2').id.replace(/-title$/, '')) === event.game);
-    const row = document.createElement('div');
-    row.className = 'weekend-event';
-    row.hidden = true;
-    const link = document.createElement('a');
-    link.href = event.url;
-    const time = document.createElement('time');
-    time.dateTime = event.start;
-    const calendar = document.createElement('a');
-    calendar.href = event.calendar;
-    calendar.download = '';
-    row.append(link, document.createElement('br'), time, ' ', calendar);
-    card.querySelector('.copy').append(row);
-    return {row, link, time, calendar, start: new Date(event.start), end: new Date(event.end)};
-  });
-  let timer;
-  function updateWeekendEvents() {
-    clearTimeout(timer);
-    const now = Date.now();
-    const lang = regions[select.value];
-    const [upcoming, live, saveCalendar] = labels[lang];
-    const localTime = new Intl.DateTimeFormat(lang === 'en' ? 'en-US' : lang, {
-      month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
-    });
-    let next = Infinity;
-    for (const {row, link, time, calendar, start, end} of schedules) {
-      row.hidden = now >= end;
-      if (row.hidden) continue;
-      const started = now >= start;
-      link.textContent = (started ? live : upcoming) + ' ↗';
-      time.textContent = localTime.formatRange(start, end);
-      calendar.textContent = saveCalendar;
-      next = Math.min(next, started ? end : start);
-    }
-    if (Number.isFinite(next)) timer = setTimeout(updateWeekendEvents, Math.min(next - now, 2147483647));
-  }
-  updateWeekendEvents();
-  select.addEventListener('change', updateWeekendEvents);
-  window.addEventListener('pageshow', updateWeekendEvents);
-  document.addEventListener('visibilitychange', updateWeekendEvents);
-}
-// END campaign weekend events
-</script>
-</html>
+<footer><svg width="68" height="18" viewBox="0 0 68 18" fill="none" aria-hidden="true"><path d="M1 8Q10 14 19 8T37 8T55 8Q60 5 67 6M16 14Q22 9 30 13T49 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p>Faust Dyn Games makes puzzle games you can play against friends. Find your next move at the lighthouse, the airport and the aquarium in Signal Bay.</p><small>The artwork illustrates the games.</small></footer>
+</div>
+</div>
+<template id="home-ko"><div lang="ko" data-language="언어 선택" data-title="시그널 베이 | Faust Dyn Games" data-description="Roblox 16+ · 파우스트 딘 게임즈는 친구들과 한 수씩 겨루는 퍼즐 게임을 만듭니다. 시그널 베이의 등대와 공항, 수족관에서 다음 수를 찾아보세요.">
+<main>
+<div class="poster">
+<div class="coast"><picture><source srcset="assets/signal-bay/bay.webp" type="image/webp"><img src="assets/signal-bay/bay.png" width="2022" height="778" alt="노을이 지는 시그널 베이. 왼쪽 등대가 불을 밝히고 작은 공항 위로 비행기가 떠오릅니다. 오른쪽은 유리 수족관입니다." fetchpriority="high"></picture></div>
+<div class="wordmark"><div class="glints"><h1 lang="en">Signal Bay</h1></div><p class="tag">불빛 두 줄기, 유도로 하나, 수조 세 개.</p></div>
+</div>
+<div class="works">
+<article class="work" id="lighthouse">
+<a class="emblem-link" href="watch/lighthouse-ko.html" aria-label="마지막 등대지기 · 30초 예고편과 퀴즈"><picture><source srcset="assets/signal-bay/lighthouse.webp" type="image/webp"><img class="emblem" src="assets/signal-bay/lighthouse.png" alt="" width="216" height="216"></picture></a>
+<h2 class="name"><a href="watch/lighthouse-ko.html">마지막 등대지기</a></h2>
+<p class="hook">가운데 배에는 어떤 깃발이 걸려 있었죠?</p>
+<div class="start"><a class="play" href="https://www.roblox.com/ko/games/129820970861158" aria-label="Roblox에서 플레이 · 마지막 등대지기">Roblox에서 플레이<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a class="watch" href="watch/lighthouse-ko.html" aria-label="30초 예고편과 퀴즈 · 마지막 등대지기">30초 예고편과 퀴즈</a></div>
+</article>
+<article class="work" id="airport">
+<a class="emblem-link" href="watch/airport-ko.html" aria-label="작은 공항 · 30초 예고편과 퀴즈"><picture><source srcset="assets/signal-bay/airport.webp" type="image/webp"><img class="emblem" src="assets/signal-bay/airport.png" alt="" width="216" height="216"></picture></a>
+<h2 class="name"><a href="watch/airport-ko.html">작은 공항</a></h2>
+<p class="hook">비행기 두 대, 유도로 하나. 어느 쪽을 먼저 보낼까요?</p>
+<div class="start"><a class="play" href="https://www.roblox.com/ko/games/136592773527238" aria-label="Roblox에서 플레이 · 작은 공항">Roblox에서 플레이<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a class="watch" href="watch/airport-ko.html" aria-label="30초 예고편과 퀴즈 · 작은 공항">30초 예고편과 퀴즈</a></div>
+</article>
+<article class="work" id="aquarium">
+<a class="emblem-link" href="watch/aquarium-ko.html" aria-label="문 닫는 수족관 · 30초 예고편과 퀴즈"><picture><source srcset="assets/signal-bay/aquarium.webp" type="image/webp"><img class="emblem" src="assets/signal-bay/aquarium.png" alt="" width="216" height="216"></picture></a>
+<h2 class="name"><a href="watch/aquarium-ko.html">문 닫는 수족관</a></h2>
+<p class="hook">한 수조를 비워 둔 채 나머지 둘을 채울 수 있을까요?</p>
+<div class="start"><a class="play" href="https://www.roblox.com/ko/games/112713942147109" aria-label="Roblox에서 플레이 · 문 닫는 수족관">Roblox에서 플레이<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a class="watch" href="watch/aquarium-ko.html" aria-label="30초 예고편과 퀴즈 · 문 닫는 수족관">30초 예고편과 퀴즈</a></div>
+</article>
+</div>
+<p class="rules"><strong>Roblox · 16+</strong><br>같은 서버에서 6~8명이 준비하면 정규 경기가 시작돼요. 기다리는 동안 혼자 연습할 수 있어요.</p>
+</main>
+<footer><svg width="68" height="18" viewBox="0 0 68 18" fill="none" aria-hidden="true"><path d="M1 8Q10 14 19 8T37 8T55 8Q60 5 67 6M16 14Q22 9 30 13T49 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p>파우스트 딘 게임즈는 친구들과 한 수씩 겨루는 퍼즐 게임을 만듭니다. 시그널 베이의 등대와 공항, 수족관에서 다음 수를 찾아보세요.</p><small>그림은 작품 소개를 위한 일러스트입니다.</small></footer>
+</div></template>
+<template id="home-es"><div lang="es-419" data-language="Elegir idioma" data-title="Signal Bay | Faust Dyn Games" data-description="Roblox 16+ · En Faust Dyn Games creamos juegos de ingenio para competir con amigos. Descubre tu próxima jugada en el faro, el aeropuerto y el acuario de Signal Bay.">
+<main>
+<div class="poster">
+<div class="coast"><picture><source srcset="assets/signal-bay/bay.webp" type="image/webp"><img src="assets/signal-bay/bay.png" width="2022" height="778" alt="Atardecer en Signal Bay. A la izquierda brilla un faro, un avión despega en el centro y a la derecha se ven peces tras el cristal del acuario." fetchpriority="high"></picture></div>
+<div class="wordmark"><div class="glints"><h1 lang="en">Signal Bay</h1></div><p class="tag">Dos haces de luz. Una calle de rodaje. Tres tanques.</p></div>
+</div>
+<div class="works">
+<article class="work" id="lighthouse">
+<a class="emblem-link" href="watch/lighthouse-es-419.html" aria-label="El último farero · Tráiler de 30 s y reto"><picture><source srcset="assets/signal-bay/lighthouse.webp" type="image/webp"><img class="emblem" src="assets/signal-bay/lighthouse.png" alt="" width="216" height="216"></picture></a>
+<h2 class="name"><a href="watch/lighthouse-es-419.html">El último farero</a></h2>
+<p class="hook">¿Qué bandera llevaba el barco del medio?</p>
+<div class="start"><a class="play" href="https://www.roblox.com/es/games/129820970861158" aria-label="Juega en Roblox · El último farero">Juega en Roblox<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a class="watch" href="watch/lighthouse-es-419.html" aria-label="Tráiler de 30 s y reto · El último farero">Tráiler de 30 s y reto</a></div>
+</article>
+<article class="work" id="airport">
+<a class="emblem-link" href="watch/airport-es-419.html" aria-label="Pequeño aeropuerto · Tráiler de 30 s y reto"><picture><source srcset="assets/signal-bay/airport.webp" type="image/webp"><img class="emblem" src="assets/signal-bay/airport.png" alt="" width="216" height="216"></picture></a>
+<h2 class="name"><a href="watch/airport-es-419.html">Pequeño aeropuerto</a></h2>
+<p class="hook">Dos aviones comparten una calle de rodaje. ¿Cuál pasa primero?</p>
+<div class="start"><a class="play" href="https://www.roblox.com/es/games/136592773527238" aria-label="Juega en Roblox · Pequeño aeropuerto">Juega en Roblox<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a class="watch" href="watch/airport-es-419.html" aria-label="Tráiler de 30 s y reto · Pequeño aeropuerto">Tráiler de 30 s y reto</a></div>
+</article>
+<article class="work" id="aquarium">
+<a class="emblem-link" href="watch/aquarium-es-419.html" aria-label="Acuario tras el cierre · Tráiler de 30 s y reto"><picture><source srcset="assets/signal-bay/aquarium.webp" type="image/webp"><img class="emblem" src="assets/signal-bay/aquarium.png" alt="" width="216" height="216"></picture></a>
+<h2 class="name"><a href="watch/aquarium-es-419.html">Acuario tras el cierre</a></h2>
+<p class="hook">¿Puedes llenar dos tanques sin que caiga una gota en el tercero?</p>
+<div class="start"><a class="play" href="https://www.roblox.com/es/games/112713942147109" aria-label="Juega en Roblox · Acuario tras el cierre">Juega en Roblox<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a class="watch" href="watch/aquarium-es-419.html" aria-label="Tráiler de 30 s y reto · Acuario tras el cierre">Tráiler de 30 s y reto</a></div>
+</article>
+</div>
+<p class="rules"><strong>Roblox · 16+</strong><br>La partida empieza cuando hay de 6 a 8 jugadores listos en el mismo servidor. Puedes practicar a solas mientras esperas.</p>
+</main>
+<footer><svg width="68" height="18" viewBox="0 0 68 18" fill="none" aria-hidden="true"><path d="M1 8Q10 14 19 8T37 8T55 8Q60 5 67 6M16 14Q22 9 30 13T49 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p>En Faust Dyn Games creamos juegos de ingenio para competir con amigos. Descubre tu próxima jugada en el faro, el aeropuerto y el acuario de Signal Bay.</p><small>Las ilustraciones representan los juegos.</small></footer>
+</div></template>
+<template id="home-pt"><div lang="pt-BR" data-language="Escolher idioma" data-title="Signal Bay | Faust Dyn Games" data-description="Roblox 16+ · Na Faust Dyn Games, criamos jogos de raciocínio para você disputar com os amigos. Descubra sua próxima jogada no farol, no aeroporto e no aquário de Signal Bay.">
+<main>
+<div class="poster">
+<div class="coast"><picture><source srcset="assets/signal-bay/bay.webp" type="image/webp"><img src="assets/signal-bay/bay.png" width="2022" height="778" alt="Pôr do sol em Signal Bay. À esquerda, o farol está aceso. Um avião decola no centro e, à direita, os peixes nadam atrás do vidro do aquário." fetchpriority="high"></picture></div>
+<div class="wordmark"><div class="glints"><h1 lang="en">Signal Bay</h1></div><p class="tag">Dois feixes de luz. Uma pista de táxi. Três tanques.</p></div>
+</div>
+<div class="works">
+<article class="work" id="lighthouse">
+<a class="emblem-link" href="watch/lighthouse-pt-BR.html" aria-label="O Último Faroleiro · Trailer de 30 s e desafio"><picture><source srcset="assets/signal-bay/lighthouse.webp" type="image/webp"><img class="emblem" src="assets/signal-bay/lighthouse.png" alt="" width="216" height="216"></picture></a>
+<h2 class="name"><a href="watch/lighthouse-pt-BR.html">O Último Faroleiro</a></h2>
+<p class="hook">Qual era a bandeira do navio do meio?</p>
+<div class="start"><a class="play" href="https://www.roblox.com/pt/games/129820970861158" aria-label="Jogue na Roblox · O Último Faroleiro">Jogue na Roblox<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a class="watch" href="watch/lighthouse-pt-BR.html" aria-label="Trailer de 30 s e desafio · O Último Faroleiro">Trailer de 30 s e desafio</a></div>
+</article>
+<article class="work" id="airport">
+<a class="emblem-link" href="watch/airport-pt-BR.html" aria-label="Pequeno Aeroporto · Trailer de 30 s e desafio"><picture><source srcset="assets/signal-bay/airport.webp" type="image/webp"><img class="emblem" src="assets/signal-bay/airport.png" alt="" width="216" height="216"></picture></a>
+<h2 class="name"><a href="watch/airport-pt-BR.html">Pequeno Aeroporto</a></h2>
+<p class="hook">Dois aviões dividem uma pista de táxi. Qual vai primeiro?</p>
+<div class="start"><a class="play" href="https://www.roblox.com/pt/games/136592773527238" aria-label="Jogue na Roblox · Pequeno Aeroporto">Jogue na Roblox<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a class="watch" href="watch/airport-pt-BR.html" aria-label="Trailer de 30 s e desafio · Pequeno Aeroporto">Trailer de 30 s e desafio</a></div>
+</article>
+<article class="work" id="aquarium">
+<a class="emblem-link" href="watch/aquarium-pt-BR.html" aria-label="Aquário Após o Fechamento · Trailer de 30 s e desafio"><picture><source srcset="assets/signal-bay/aquarium.webp" type="image/webp"><img class="emblem" src="assets/signal-bay/aquarium.png" alt="" width="216" height="216"></picture></a>
+<h2 class="name"><a href="watch/aquarium-pt-BR.html">Aquário Após o Fechamento</a></h2>
+<p class="hook">Consegue encher dois tanques sem deixar cair uma gota no terceiro?</p>
+<div class="start"><a class="play" href="https://www.roblox.com/pt/games/112713942147109" aria-label="Jogue na Roblox · Aquário Após o Fechamento">Jogue na Roblox<svg width="15" height="15" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a><a class="watch" href="watch/aquarium-pt-BR.html" aria-label="Trailer de 30 s e desafio · Aquário Após o Fechamento">Trailer de 30 s e desafio</a></div>
+</article>
+</div>
+<p class="rules"><strong>Roblox · 16+</strong><br>A partida começa quando 6 a 8 jogadores no mesmo servidor estão prontos. Você pode treinar por conta própria enquanto espera.</p>
+</main>
+<footer><svg width="68" height="18" viewBox="0 0 68 18" fill="none" aria-hidden="true"><path d="M1 8Q10 14 19 8T37 8T55 8Q60 5 67 6M16 14Q22 9 30 13T49 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><p>Na Faust Dyn Games, criamos jogos de raciocínio para você disputar com os amigos. Descubra sua próxima jogada no farol, no aeroporto e no aquário de Signal Bay.</p><small>As ilustrações representam os jogos.</small></footer>
+</div></template>
+</body></html>
